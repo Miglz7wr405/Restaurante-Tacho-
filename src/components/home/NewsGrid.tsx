@@ -9,9 +9,9 @@ const date = (iso: string) => new Date(`${iso}T12:00:00`).toLocaleDateString('pt
 
 export function NewsGrid() {
   return (
-    <section id="novidades" aria-labelledby="novidades-title" className="section-pad bg-ink-950">
+    <section id="novidades" aria-labelledby="novidades-title" className="sheet section-pad bg-ink-950">
       <div className="container-site">
-        <SectionHeading id="novidades-title" tone="dark" script="Novidades" title="O que se passa no Tacho" />
+        <SectionHeading id="novidades-title" tone="dark" script="Novidades" title="O que se passa *no Tacho*" />
         <RevealGroup as="ul" className="mt-14 grid gap-6 md:grid-cols-3">
           {news.map((post) => (
             <Reveal as="li" key={post.id}>

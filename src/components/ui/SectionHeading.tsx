@@ -1,3 +1,4 @@
+import { Accent } from './Accent'
 import { Reveal, RevealGroup } from './Reveal'
 
 interface SectionHeadingProps {
@@ -20,7 +21,7 @@ export function SectionHeading({ id, script, title, text, tone = 'light', align 
       </Reveal>
       <Reveal>
         <h2 id={id} className={`mt-4 font-display text-section ${dark ? 'text-cream-50' : 'text-ink-950'}`}>
-          {title}
+          <Accent text={title} className={dark ? 'italic text-gold-300' : 'italic text-gold-500'} />
         </h2>
       </Reveal>
       {text && (

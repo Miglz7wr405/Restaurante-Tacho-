@@ -151,6 +151,11 @@ export function Footer() {
           </ul>
         </address>
       </div>
+      <div className="container-site overflow-hidden" aria-hidden="true">
+        <p className="-mb-[0.18em] select-none whitespace-nowrap bg-gradient-to-b from-gold-400/45 via-gold-500/15 to-transparent bg-clip-text text-center font-display text-[24vw] leading-none text-transparent md:text-[15rem]">
+          no <span className="italic">Tacho</span>
+        </p>
+      </div>
       <div className="border-t border-cream-50/10">
         <p className="container-site py-6 text-center text-xs text-cream-100/50">
           © {year} {restaurant.legalName}. Todos os direitos reservados.

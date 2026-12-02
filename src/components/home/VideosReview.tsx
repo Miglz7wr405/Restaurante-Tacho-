@@ -40,9 +40,9 @@ function VideoCard({ video }: { video: VideoEntry }) {
 export function VideosReview() {
   const [reel, visit] = videos
   return (
-    <section id="videos" aria-labelledby="videos-title" className="section-pad bg-cream-100">
+    <section id="videos" aria-labelledby="videos-title" className="sheet section-pad bg-cream-100">
       <div className="container-site">
-        <SectionHeading id="videos-title" script="Em vídeo" title="Dizem de nós" />
+        <SectionHeading id="videos-title" script="Em vídeo" title="Dizem *de nós*" />
 
         <RevealGroup className="mt-14 grid items-center gap-10 md:grid-cols-[1fr_1.15fr_1fr] lg:gap-14">
           <Reveal className="order-2 mx-auto w-full max-w-xs md:order-1">{reel && <VideoCard video={reel} />}</Reveal>

@@ -5,7 +5,9 @@ import { fadeLeft, fadeRight, viewportOnce } from '@/lib/motion'
 import { todayISO, validateReservation, whatsappLink, type ReservationData, type ReservationErrors } from '@/lib/validation'
 import { Button } from '../ui/Button'
 import { photos } from '@/content/photos'
+import { Accent } from '../ui/Accent'
 import { Icon } from '../ui/Icon'
+import { ImageReveal } from '../ui/ImageReveal'
 import { Visual } from '../ui/Visual'
 
 const EMPTY: ReservationData = { name: '', phone: '', date: '', time: '', guests: '2' }
@@ -56,12 +58,12 @@ export function Reservation() {
 
   const label = 'mb-1.5 block text-sm font-medium text-ink-800'
   return (
-    <section id="reservas" aria-labelledby="reservas-title" className="section-pad bg-ink-950">
+    <section id="reservas" aria-labelledby="reservas-title" className="sheet section-pad bg-ink-950">
       <div className="container-site grid items-stretch gap-6 lg:grid-cols-[1.05fr_1fr]">
         <m.div variants={fadeLeft} initial="hidden" whileInView="show" viewport={viewportOnce} className="rounded-[2rem] bg-cream-50 p-7 shadow-card-hover md:p-12">
           <p className="eyebrow">Reservas</p>
           <h2 id="reservas-title" className="mt-4 font-display text-section text-ink-950">
-            Reserve a sua mesa
+            <Accent text="Reserve a *sua mesa*" />
           </h2>
           <p className="mt-3 text-ink-700/80">Preencha os dados e confirmamos a reserva por WhatsApp. Para grupos grandes, ligue-nos.</p>
 
@@ -144,7 +146,9 @@ export function Reservation() {
         </m.div>
 
         <m.div variants={fadeRight} initial="hidden" whileInView="show" viewport={viewportOnce} className="relative isolate min-h-[28rem] overflow-hidden rounded-[2rem]">
-          <Visual visual={{ art: 'grill', photo: photos.sala, alt: 'A sala do no Tacho' }} sizes="(min-width: 1024px) 40rem, 100vw" className="absolute inset-0 -z-10 h-full w-full object-cover" />
+          <ImageReveal className="absolute inset-0 -z-10">
+            <Visual visual={{ art: 'grill', photo: photos.sala, alt: 'A sala do no Tacho' }} sizes="(min-width: 1024px) 40rem, 100vw" className="h-full w-full object-cover" />
+          </ImageReveal>
           <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink-950/90 via-ink-950/20 to-transparent" aria-hidden="true" />
           <div className="absolute inset-x-4 bottom-4 rounded-2xl bg-ink-950/70 p-6 text-cream-50 ring-1 ring-white/10 backdrop-blur-xl md:inset-x-6 md:bottom-6">
             <p className="font-display text-2xl">Visite-nos</p>

@@ -1,4 +1,4 @@
-import { m } from 'framer-motion'
+import { m, useScroll, useTransform } from 'framer-motion'
 import { useEffect, useRef, useState } from 'react'
 import { hero } from '@/content/home'
 import { restaurant } from '@/content/restaurant'
@@ -39,7 +39,13 @@ const fade = (delay: number) => ({
 export function HeroVideo() {
   const source = useVideoSource()
   const ref = useRef<HTMLVideoElement>(null)
+  const sectionRef = useRef<HTMLElement>(null)
   const [playing, setPlaying] = useState(true)
+  // Depth on scroll: the film zooms in slightly while the title drifts up and fades.
+  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start start', 'end start'] })
+  const videoScale = useTransform(scrollYProgress, [0, 1], [1, 1.12])
+  const contentY = useTransform(scrollYProgress, [0, 1], ['0%', '30%'])
+  const contentOpacity = useTransform(scrollYProgress, [0, 0.6], [1, 0])
 
   useEffect(() => {
     const v = ref.current
@@ -67,20 +73,22 @@ export function HeroVideo() {
 
   return (
     <section
+      ref={sectionRef}
       id="inicio"
       aria-labelledby="inicio-title"
       className="relative isolate flex min-h-[100svh] items-center justify-center overflow-hidden bg-ink-950 text-center text-cream-50"
     >
-      <div className="absolute inset-0 -z-20" aria-hidden="true">
+      <m.div style={{ scale: videoScale }} className="absolute inset-0 -z-20" aria-hidden="true">
         {source && (
           <video ref={ref} key={source.src} src={source.src} poster={source.poster} muted loop playsInline autoPlay preload="auto" className="h-full w-full object-cover" />
         )}
-      </div>
+      </m.div>
+      <div className="grain pointer-events-none absolute inset-0 -z-10 opacity-[0.07] mix-blend-overlay" aria-hidden="true" />
       <div className="absolute inset-0 -z-10 bg-ink-950/50" aria-hidden="true" />
       <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,transparent_10%,theme(colors.ink.950/0.8)_85%)]" aria-hidden="true" />
       <div className="absolute inset-x-0 bottom-0 -z-10 h-48 bg-gradient-to-t from-ink-950 to-transparent" aria-hidden="true" />
 
-      <div className="container-site pb-32 pt-[calc(theme(spacing.nav)+2rem)]">
+      <m.div style={{ y: contentY, opacity: contentOpacity }} className="container-site pb-44 pt-[calc(theme(spacing.nav)+2rem)] md:pb-48">
         <m.p className="eyebrow justify-center !text-gold-300 before:hidden" {...fade(0.2)}>
           {hero.eyebrow}
         </m.p>
@@ -101,9 +109,9 @@ export function HeroVideo() {
             Ver o menu
           </ButtonLink>
         </m.div>
-      </div>
+      </m.div>
 
-      <m.div className="absolute inset-x-0 bottom-0 border-t border-cream-50/10" {...fade(1.4)}>
+      <m.div className="absolute inset-x-0 bottom-10 border-t border-cream-50/10 md:bottom-16" {...fade(1.4)}>
         <div className="container-site flex items-center justify-between gap-4 py-5 text-[0.82rem] text-white/75">
           <a href={restaurant.mapsUrl} target="_blank" rel="noopener noreferrer" className="hidden items-center gap-2 hover:text-gold-300 md:inline-flex">
             <Icon name="pin" className="h-4 w-4 text-gold-400" /> {restaurant.address.street}, {restaurant.address.city}

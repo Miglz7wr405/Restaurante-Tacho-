@@ -21,18 +21,42 @@ export const favorites: { item: MenuItem; photo: Photo }[] = [
   { item: findItem('lombinho-duroc'), photo: photos.lombinho },
 ]
 
-/** "A nossa carta": two columns around a tall photo. */
-export const showcase: { left: MenuItem[]; right: MenuItem[]; photo: Photo; alt: string } = {
-  left: ['croquetes-fumeiro', 'tartaro-carapau', 'caldo-verde', 'presunto', 'cecina'].map(findItem),
-  right: ['rabo-boi', 'alcatra-novilho', 'bacalhau-tradicao', 'arroz-fumeiro', 'tacho-barro'].map(findItem),
-  photo: photos.saladaPreparo,
-  alt: 'Mãos a temperar uma salada na cozinha do no Tacho',
-}
+/** "A nossa carta" on the home page: one tab per category, each with its own photo. */
+export const menuTabs: { id: string; label: string; photo: Photo; alt: string; items: MenuItem[] }[] = [
+  {
+    id: 'petiscos',
+    label: 'Petiscos',
+    photo: photos.tabua,
+    alt: 'Tábua de charcutaria com presunto e queijos',
+    items: ['croquetes-fumeiro', 'tartaro-carapau', 'tabua-charcutaria', 'presunto', 'cecina', 'salada-casa'].map(findItem),
+  },
+  {
+    id: 'carnes',
+    label: 'Carnes',
+    photo: photos.chanfanaTacho,
+    alt: 'Chanfana servida do tacho de barro',
+    items: ['chanfana', 'rabo-boi', 'lombinho-duroc', 'alcatra-novilho', 'perdiz'].map(findItem),
+  },
+  {
+    id: 'peixe-tachos',
+    label: 'Peixe & tachos',
+    photo: photos.arrozCaldoso,
+    alt: 'Arroz caldoso de bacalhau com ovo escalfado',
+    items: ['filete-sardinha', 'arroz-caldoso-bacalhau', 'bacalhau-tradicao', 'cozido', 'arroz-fumeiro', 'tacho-barro'].map(findItem),
+  },
+  {
+    id: 'sopas-doces',
+    label: 'Sopas & doces',
+    photo: photos.caldoVerde,
+    alt: 'Caldo verde com chouriço e vinho tinto',
+    items: ['caldo-verde', 'sopa-dia', 'pudim-gemas', 'sobremesa-dia', 'ramalhosa', 'quinta-ribeirinho'].map(findItem),
+  },
+]
 
 /** Split band with the round photo (the reference's "delivery" block). */
 export const cozido = {
   kicker: 'Sábado e domingo',
-  title: 'Fim de semana do Cozido',
+  title: 'Fim de semana *do Cozido*',
   text: 'Há clássicos que merecem voltar ao prato. Em fins de semana assinalados, o no Tacho serve Cozido à Portuguesa: carnes, enchidos, couve, cenoura e batata. As datas saem no Instagram, reserve com antecedência.',
   photo: photos.cozido,
 }
