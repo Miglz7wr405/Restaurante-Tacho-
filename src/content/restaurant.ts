@@ -9,8 +9,8 @@ export const restaurant = {
   tagline: 'Cozinha portuguesa',
   description:
     'Restaurante de cozinha portuguesa na Baixa de Coimbra, na Rua da Moeda. Chanfana, cozido à portuguesa, bacalhau, arrozes de tacho, charcutaria portuguesa e ibérica e uma carta de vinhos portugueses.',
-  // TODO: replace with the final production domain before deploying (used in canonical, OG, sitemap).
-  siteUrl: 'https://notacho.pt',
+  // Vercel production URL; change it if a custom domain is added (used in canonical, OG, sitemap).
+  siteUrl: 'https://no-tacho.vercel.app',
   locale: 'pt_PT',
   currency: 'EUR',
   founded: 2018,

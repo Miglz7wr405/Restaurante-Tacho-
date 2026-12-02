@@ -41,5 +41,5 @@ Todo o conteúdo está em `src/content/`:
 - **Horário**: terça a sábado, 12:30–15:00 e 19:00–22:00 (LifeCooler). Os fins de semana do Cozido incluem domingo: confirmar se abrem ao domingo.
 - **Preços**: só estão os que apareceram publicados: croquetes 8 €, filete de sardinha 19 €, alcatra de novilho 23,50 € (vídeo do @prato.aprato), e tártaro de carapau 10,50 €, salada de polvo 10,50 €, salada de bacalhau 11 €, perdiz 11 €, pudim de gemas 6,50 € (menu do pop-up de abril). Os restantes mostram "Consultar".
 - **Nomes de pratos deduzidos das fotos**: "Arroz de Fumeiro no Tacho", "Tacho de Barro à Moda Antiga", "Bacalhau da Casa", "Sopa do Dia", "Salada da Casa". Confirmar os nomes reais e a carta completa.
-- **Domínio**: `siteUrl` em `restaurant.ts` (agora `https://notacho.pt`, provisório).
+- **Domínio**: o site está em https://no-tacho.vercel.app (Vercel, projeto `no-tacho`, publica sozinho a cada push). Se comprar um domínio, atualizar `siteUrl` em `restaurant.ts`.
 - **Facebook**: adicionar o link em `socials` se existir.
