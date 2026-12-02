@@ -54,20 +54,21 @@ export function Reservation() {
     window.open(link, '_blank', 'noopener,noreferrer')
   }
 
+  const label = 'mb-1.5 block text-sm font-medium text-ink-800'
   return (
     <section id="reservas" aria-labelledby="reservas-title" className="section-pad bg-ink-950">
-      <div className="container-site grid items-stretch gap-1 lg:grid-cols-2">
-        <m.div variants={fadeLeft} initial="hidden" whileInView="show" viewport={viewportOnce} className="frame p-8 md:p-12">
-          <p className="eyebrow">Bem-vindo</p>
-          <h2 id="reservas-title" className="mt-1 font-display text-section font-semibold text-cream-50">
+      <div className="container-site grid items-stretch gap-6 lg:grid-cols-[1.05fr_1fr]">
+        <m.div variants={fadeLeft} initial="hidden" whileInView="show" viewport={viewportOnce} className="rounded-[2rem] bg-cream-50 p-7 shadow-card-hover md:p-12">
+          <p className="eyebrow">Reservas</p>
+          <h2 id="reservas-title" className="mt-4 font-display text-section text-ink-950">
             Reserve a sua mesa
           </h2>
-          <p className="mt-3 text-cream-100/70">Preencha os dados e confirmamos a reserva por WhatsApp. Para grupos grandes, ligue-nos.</p>
+          <p className="mt-3 text-ink-700/80">Preencha os dados e confirmamos a reserva por WhatsApp. Para grupos grandes, ligue-nos.</p>
 
-          <form noValidate onSubmit={onSubmit} className="mt-8 grid gap-5 sm:grid-cols-2" aria-describedby="reservas-nota">
+          <form noValidate onSubmit={onSubmit} className="mt-8 grid gap-4 sm:grid-cols-2" aria-describedby="reservas-nota">
             {FIELDS.map((f) => (
               <div key={f.key} className={f.key === 'name' ? 'sm:col-span-2' : undefined}>
-                <label htmlFor={`res-${f.key}`} className="mb-2 block text-[0.7rem] font-medium uppercase tracking-[0.2em] text-cream-100/70">
+                <label htmlFor={`res-${f.key}`} className={label}>
                   {f.label}
                 </label>
                 <input
@@ -82,18 +83,18 @@ export function Reservation() {
                   onChange={update(f.key)}
                   aria-invalid={!!errors[f.key]}
                   aria-describedby={errors[f.key] ? `res-${f.key}-error` : undefined}
-                  className={`field ${errors[f.key] ? 'border-ember-400' : ''}`}
+                  className={`field ${errors[f.key] ? '!border-wine-600' : ''}`}
                 />
                 {errors[f.key] && (
-                  <p id={`res-${f.key}-error`} className="mt-1 text-sm font-medium text-ember-400">
+                  <p id={`res-${f.key}-error`} className="mt-1 text-sm font-medium text-wine-600">
                     {errors[f.key]}
                   </p>
                 )}
               </div>
             ))}
-            <div>
-              <label htmlFor="res-guests" className="mb-2 block text-[0.7rem] font-medium uppercase tracking-[0.2em] text-cream-100/70">
-                Nº de pessoas
+            <div className="sm:col-span-2">
+              <label htmlFor="res-guests" className={label}>
+                Número de pessoas
               </label>
               <select
                 id="res-guests"
@@ -111,28 +112,28 @@ export function Reservation() {
                 ))}
               </select>
               {errors.guests && (
-                <p id="res-guests-error" className="mt-1 text-sm font-medium text-ember-400">
+                <p id="res-guests-error" className="mt-1 text-sm font-medium text-wine-600">
                   {errors.guests}
                 </p>
               )}
             </div>
-            <div className="flex items-end">
-              <Button type="submit" className="w-full" arrow>
-                Pedir reserva
+            <div className="sm:col-span-2">
+              <Button type="submit" variant="dark" arrow className="w-full justify-between sm:w-auto">
+                Pedir reserva por WhatsApp
               </Button>
             </div>
-            <p id="reservas-nota" className="text-xs text-cream-100/50 sm:col-span-2">
+            <p id="reservas-nota" className="text-xs text-ink-700/60 sm:col-span-2">
               A reserva só fica confirmada após a resposta do restaurante.
             </p>
           </form>
 
           <div aria-live="polite">
             {sentLink && (
-              <p className="mt-6 flex items-start gap-3 border border-gold-500/40 bg-gold-500/10 p-4 text-sm text-cream-50">
-                <Icon name="check" className="mt-0.5 h-5 w-5 shrink-0 text-gold-400" />
+              <p className="mt-6 flex items-start gap-3 rounded-xl bg-gold-400/15 p-4 text-sm text-ink-900">
+                <Icon name="check" className="mt-0.5 h-5 w-5 shrink-0 text-gold-600" />
                 <span>
                   Pedido preparado! Se o WhatsApp não abriu,{' '}
-                  <a href={sentLink} target="_blank" rel="noopener noreferrer" className="font-semibold text-gold-300 underline">
+                  <a href={sentLink} target="_blank" rel="noopener noreferrer" className="font-semibold underline">
                     toque aqui para enviar
                   </a>
                   .
@@ -142,23 +143,25 @@ export function Reservation() {
           </div>
         </m.div>
 
-        <m.div variants={fadeRight} initial="hidden" whileInView="show" viewport={viewportOnce} className="relative isolate min-h-[26rem] overflow-hidden">
-          <Visual visual={{ art: 'grill', photo: photos.salaJanela, alt: 'A sala do no Tacho' }} sizes="(min-width: 1024px) 40rem, 100vw" className="absolute inset-0 -z-10 h-full w-full object-cover" />
-          <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink-950 via-ink-950/40 to-transparent" aria-hidden="true" />
-          <div className="absolute inset-x-6 bottom-6 frame bg-ink-950/85 p-6 backdrop-blur-sm md:inset-x-10 md:bottom-10">
-            <p className="eyebrow">Visite-nos</p>
+        <m.div variants={fadeRight} initial="hidden" whileInView="show" viewport={viewportOnce} className="relative isolate min-h-[28rem] overflow-hidden rounded-[2rem]">
+          <Visual visual={{ art: 'grill', photo: photos.sala, alt: 'A sala do no Tacho' }} sizes="(min-width: 1024px) 40rem, 100vw" className="absolute inset-0 -z-10 h-full w-full object-cover" />
+          <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink-950/90 via-ink-950/20 to-transparent" aria-hidden="true" />
+          <div className="absolute inset-x-4 bottom-4 rounded-2xl bg-ink-950/70 p-6 text-cream-50 ring-1 ring-white/10 backdrop-blur-xl md:inset-x-6 md:bottom-6">
+            <p className="font-display text-2xl">Visite-nos</p>
             <ul className="mt-3 space-y-2.5 text-sm text-cream-100/85">
-              <li className="flex items-center gap-3">
-                <Icon name="pin" className="h-4 w-4 text-gold-400" />
-                {restaurant.address.street}, {restaurant.address.city}
+              <li className="flex items-start gap-3">
+                <Icon name="pin" className="mt-0.5 h-4 w-4 shrink-0 text-gold-400" />
+                <a href={restaurant.mapsUrl} target="_blank" rel="noopener noreferrer" className="hover:text-gold-300">
+                  {restaurant.address.street}, {restaurant.address.city}
+                </a>
               </li>
-              <li className="flex items-center gap-3">
-                <Icon name="clock" className="h-4 w-4 text-gold-400" />
+              <li className="flex items-start gap-3">
+                <Icon name="clock" className="mt-0.5 h-4 w-4 shrink-0 text-gold-400" />
                 {restaurant.hoursSummary}
               </li>
               {phones.map((p) => (
-                <li key={p.href} className="flex items-center gap-3">
-                  <Icon name="phone" className="h-4 w-4 text-gold-400" />
+                <li key={p.href} className="flex items-start gap-3">
+                  <Icon name="phone" className="mt-0.5 h-4 w-4 shrink-0 text-gold-400" />
                   <a href={p.href} className="hover:text-gold-300">
                     {p.label}: {p.display}
                   </a>

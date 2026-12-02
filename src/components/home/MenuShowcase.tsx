@@ -9,52 +9,51 @@ import { SectionHeading } from '../ui/SectionHeading'
 import { Visual } from '../ui/Visual'
 
 function Row({ item }: { item: MenuItem }) {
+  const priced = item.price !== undefined
   return (
-    <Reveal as="li" className="group flex items-center gap-4 border-b border-cream-50/10 py-5 last:border-0">
-      <span className="h-14 w-14 shrink-0 overflow-hidden rounded-full ring-1 ring-gold-500/50 md:h-16 md:w-16">
-        {item.visual?.photo && (
-          <Visual visual={item.visual} sizes="4rem" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" />
-        )}
+    <Reveal as="li" className="group flex items-center gap-4 rounded-2xl p-3 transition-colors hover:bg-white/[0.04]">
+      <span className="h-[4.5rem] w-[4.5rem] shrink-0 overflow-hidden rounded-2xl bg-ink-800">
+        {item.visual?.photo && <Visual visual={item.visual} sizes="5rem" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" />}
       </span>
       <span className="min-w-0 flex-1">
-        <span className="flex items-baseline gap-3">
-          <span className="font-display text-lg font-semibold text-cream-50 md:text-xl">{item.name}</span>
-          <span className="mb-1 flex-1 border-b border-dotted border-cream-50/25" aria-hidden="true" />
-          <span className="shrink-0 font-display text-lg text-gold-400 md:text-xl">{formatItemPrice(item.price)}</span>
+        <span className="flex items-start justify-between gap-3">
+          <span className="font-display text-xl leading-snug text-cream-50">{item.name}</span>
+          <span className={`mt-1 shrink-0 rounded-full px-2.5 py-0.5 text-xs font-semibold ${priced ? 'bg-gold-400 text-ink-950' : 'bg-white/10 text-cream-100/70'}`}>
+            {priced ? formatItemPrice(item.price) : 'Na sala'}
+          </span>
         </span>
-        {item.description && <span className="mt-1 line-clamp-2 block text-sm text-cream-100/60">{item.description}</span>}
+        {item.description && <span className="mt-1 line-clamp-2 block text-sm leading-relaxed text-cream-100/60">{item.description}</span>}
       </span>
     </Reveal>
   )
 }
 
-/** Two columns of dishes around a tall oval photo, as in the reference's "collection" block. */
+/** Dark section: two lists of dishes around a tall rounded photo. */
 export function MenuShowcase() {
   return (
-    <section id="menu" aria-labelledby="menu-title" className="section-pad bg-ink-900">
+    <section id="menu" aria-labelledby="menu-title" className="section-pad bg-ink-950">
       <div className="container-site">
-        <SectionHeading id="menu-title" script="Pratos de sempre" title="A nossa carta" text="Petiscos, carnes, peixe e tachos: um pouco do que o espera à mesa. Os pratos sem preço variam com o mercado." />
+        <SectionHeading id="menu-title" tone="dark" script="A nossa carta" title="Petiscos, carnes e tachos" text="Um pouco do que o espera à mesa. Os pratos marcados “Na sala” variam com o mercado: pergunte o preço do dia." />
 
-        <div className="mt-14 grid items-center gap-10 lg:grid-cols-[1fr_auto_1fr] lg:gap-12">
-          <RevealGroup as="ul" className="frame px-5 py-2 md:px-7">
+        <div className="mt-14 grid items-center gap-6 lg:grid-cols-[1fr_17rem_1fr] lg:gap-8 xl:grid-cols-[1fr_20rem_1fr]">
+          <RevealGroup as="ul" className="space-y-1 rounded-[1.75rem] bg-ink-900 p-3 ring-1 ring-white/5 md:p-4">
             {showcase.left.map((item) => (
               <Row key={item.id} item={item} />
             ))}
           </RevealGroup>
 
           <m.div
-            initial={{ opacity: 0, scale: 0.92 }}
-            whileInView={{ opacity: 1, scale: 1, transition: { duration: 0.9 } }}
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0, transition: { duration: 0.9 } }}
             viewport={viewportOnce}
-            className="relative mx-auto hidden w-72 lg:block xl:w-80"
+            className="relative mx-auto hidden h-full w-full lg:block"
           >
-            <div className="absolute -inset-3 rounded-[999px] border border-gold-500/40" aria-hidden="true" />
-            <div className="overflow-hidden rounded-[999px]">
-              <Visual visual={{ art: 'grill', photo: showcase.photo, alt: showcase.alt }} sizes="20rem" className="aspect-[3/5] w-full object-cover" />
+            <div className="h-full min-h-[30rem] overflow-hidden rounded-t-[999px] rounded-b-[1.75rem]">
+              <Visual visual={{ art: 'grill', photo: showcase.photo, alt: showcase.alt }} sizes="20rem" className="h-full w-full object-cover" />
             </div>
           </m.div>
 
-          <RevealGroup as="ul" className="frame px-5 py-2 md:px-7">
+          <RevealGroup as="ul" className="space-y-1 rounded-[1.75rem] bg-ink-900 p-3 ring-1 ring-white/5 md:p-4">
             {showcase.right.map((item) => (
               <Row key={item.id} item={item} />
             ))}

@@ -24,7 +24,7 @@ export function MenuListView({ sections }: { sections: MenuSection[] }) {
                 <span className="h-0.5 flex-1 bg-gradient-to-r from-transparent to-gold-400 print:bg-gold-500" aria-hidden="true" />
                 <h2
                   id={`${section.id}-list-title`}
-                  className="rounded-md border-2 border-gold-400 bg-ink-900 px-5 py-2 text-center font-display text-2xl font-bold text-cream-50 shadow-[0_0_0_4px_theme(colors.ink.950),0_0_0_5px_theme(colors.gold.600)] print:border-gold-600 print:bg-white print:text-base print:text-ink-950 print:shadow-none"
+                  className="rounded-md border-2 border-gold-400 bg-ink-900 px-5 py-2 text-center font-display text-2xl text-cream-50 shadow-[0_0_0_4px_theme(colors.ink.950),0_0_0_5px_theme(colors.gold.600)] print:border-gold-600 print:bg-white print:text-base print:text-ink-950 print:shadow-none"
                 >
                   {section.label}
                   {section.note && (
@@ -42,13 +42,13 @@ export function MenuListView({ sections }: { sections: MenuSection[] }) {
                 {section.items.map((item) => (
                   <li key={item.id} className="break-inside-avoid">
                     <div className="flex items-baseline gap-2">
-                      <h3 className="font-display text-lg font-semibold text-cream-50 md:text-xl print:text-sm print:text-ink-950">
+                      <h3 className="font-display text-lg text-cream-50 md:text-xl print:text-sm print:text-ink-950">
                         {item.name}
                       </h3>
                       {section.flatPrice === undefined && (
                         <>
                           <span className="min-w-6 flex-1 translate-y-[-0.3em] border-b-2 border-dotted border-gold-400/50 print:border-ink-600/50" aria-hidden="true" />
-                          <p className="shrink-0 font-display text-lg font-bold text-gold-400 md:text-xl print:text-sm print:text-ink-950">
+                          <p className="shrink-0 font-display text-lg text-gold-400 md:text-xl print:text-sm print:text-ink-950">
                             <span className="sr-only">Preço: </span>
                             {formatItemPrice(item.price)}
                             {item.priceUnit && <span className="ml-1 text-sm font-normal">{item.priceUnit}</span>}

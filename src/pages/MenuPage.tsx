@@ -60,9 +60,9 @@ export default function MenuPage() {
       />
 
       {sections.length === 0 ? (
-        <div className="bg-ink-950 py-24 text-center">
-          <p className="font-display text-3xl text-cream-50">Nada encontrado para “{query}”</p>
-          <button type="button" onClick={() => setQuery('')} className="mt-4 text-gold-400 underline underline-offset-4">
+        <div className="bg-cream-100 py-24 text-center">
+          <p className="font-display text-3xl text-ink-950">Nada encontrado para “{query}”</p>
+          <button type="button" onClick={() => setQuery('')} className="mt-4 text-wine-700 underline underline-offset-4">
             Limpar pesquisa
           </button>
         </div>

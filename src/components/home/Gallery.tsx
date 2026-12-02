@@ -1,22 +1,26 @@
 import { gallery } from '@/content/home'
 import { Reveal, RevealGroup } from '../ui/Reveal'
+import { SectionHeading } from '../ui/SectionHeading'
 import { Visual } from '../ui/Visual'
 
-/** Edge-to-edge photo grid with a label that slides up on hover. */
+// Bento layout: the first photo is large, the rest fill around it.
+const SPANS = ['col-span-2 row-span-2', '', '', '', '']
+
 export function Gallery() {
   return (
-    <section aria-label="Galeria" className="bg-ink-950">
-      <RevealGroup as="ul" className="grid grid-cols-2 gap-1 md:grid-cols-3">
-        {gallery.map((g) => (
-          <Reveal as="li" key={g.label} className="group relative aspect-[4/3] overflow-hidden">
-            <Visual visual={{ art: 'grill', photo: g.photo, alt: g.alt }} sizes="(min-width: 768px) 33vw, 50vw" className="h-full w-full object-cover transition-transform duration-700 ease-smooth group-hover:scale-110" />
-            <div className="absolute inset-0 bg-gradient-to-t from-ink-950/80 via-transparent to-transparent opacity-70 transition-opacity group-hover:opacity-100" aria-hidden="true" />
-            <p className="absolute inset-x-0 bottom-0 translate-y-2 p-4 font-display text-xl italic text-cream-50 transition-transform duration-300 group-hover:translate-y-0 md:p-6 md:text-2xl">
-              {g.label}
-            </p>
-          </Reveal>
-        ))}
-      </RevealGroup>
+    <section aria-labelledby="galeria-title" className="section-pad bg-cream-100">
+      <div className="container-site">
+        <SectionHeading id="galeria-title" script="Da nossa cozinha" title="Feito para partilhar" />
+        <RevealGroup as="ul" className="mt-12 grid auto-rows-[10rem] grid-cols-2 gap-3 sm:auto-rows-[13rem] md:grid-cols-4 md:gap-4">
+          {gallery.slice(0, 5).map((g, i) => (
+            <Reveal as="li" key={g.label} className={`group relative overflow-hidden rounded-2xl bg-ink-900 ${SPANS[i] ?? ''}`}>
+              <Visual visual={{ art: 'grill', photo: g.photo, alt: g.alt }} sizes="(min-width: 768px) 25vw, 50vw" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-smooth group-hover:scale-105" />
+              <div className="absolute inset-0 bg-gradient-to-t from-ink-950/70 via-transparent to-transparent" aria-hidden="true" />
+              <p className="absolute bottom-3 left-3 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-ink-950 backdrop-blur md:bottom-4 md:left-4">{g.label}</p>
+            </Reveal>
+          ))}
+        </RevealGroup>
+      </div>
     </section>
   )
 }

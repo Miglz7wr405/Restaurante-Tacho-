@@ -40,9 +40,9 @@ function Subscribe() {
           onChange={(e) => setEmail(e.target.value)}
           aria-invalid={!!error}
           aria-describedby={error ? 'footer-email-error' : undefined}
-          className="field min-w-0 flex-1"
+          className="min-w-0 flex-1 rounded-l-full border border-white/10 bg-white/5 px-5 py-3 text-cream-50 placeholder:text-cream-100/40 focus:border-gold-400 focus:outline-none"
         />
-        <button type="submit" aria-label="Subscrever" className="grid w-14 shrink-0 place-items-center bg-gold-500 text-ink-950 transition-colors hover:bg-cream-50">
+        <button type="submit" aria-label="Subscrever" className="grid w-14 shrink-0 place-items-center rounded-r-full bg-gold-400 text-ink-950 transition-colors hover:bg-gold-300">
           <Icon name="arrow" className="h-5 w-5" />
         </button>
       </div>
@@ -55,13 +55,13 @@ function Subscribe() {
   )
 }
 
-const HEADING = 'font-display text-2xl font-medium text-cream-50'
+const HEADING = 'font-display text-2xl text-cream-50'
 
 export function Footer() {
   const year = new Date().getFullYear()
   const { address, hours } = restaurant
   return (
-    <footer id="contactos" className="border-t border-cream-50/10 bg-ink-900 text-cream-100/70 print:hidden">
+    <footer id="contactos" className="bg-ink-950 text-cream-100/70 print:hidden">
       <div className="container-site grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-[1.3fr_0.8fr_1.2fr_1.2fr]">
         <div>
           <Logo />
@@ -77,7 +77,7 @@ export function Footer() {
                     target={s.href.startsWith('http') ? '_blank' : undefined}
                     rel="noopener noreferrer"
                     aria-label={s.label}
-                    className="grid h-10 w-10 place-items-center border border-cream-50/15 text-cream-50 transition-colors hover:border-gold-500 hover:bg-gold-500 hover:text-ink-950"
+                    className="grid h-10 w-10 place-items-center rounded-full bg-white/5 text-cream-50 ring-1 ring-white/10 transition-colors hover:bg-gold-400 hover:text-ink-950"
                   >
                     <Icon name={s.icon} className="h-4 w-4" />
                   </a>
@@ -110,7 +110,7 @@ export function Footer() {
             {news.map((post) => (
               <li key={post.id}>
                 <a href="/#novidades" className="group flex items-center gap-4">
-                  <span className="h-16 w-16 shrink-0 overflow-hidden">
+                  <span className="h-16 w-16 shrink-0 overflow-hidden rounded-xl">
                     <Visual visual={{ ...post.visual, alt: '' }} sizes="4rem" className="h-full w-full object-cover transition-transform group-hover:scale-110" />
                   </span>
                   <span>

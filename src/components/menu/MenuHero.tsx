@@ -17,7 +17,7 @@ export function MenuHero() {
           <p className="eyebrow">O nosso</p>
         </Reveal>
         <Reveal>
-          <h1 className="font-display text-hero font-semibold">Menu</h1>
+          <h1 className="font-display text-hero">Menu</h1>
         </Reveal>
         <Reveal>
           <p className="mt-4 text-lg text-cream-100/85">

@@ -25,8 +25,8 @@ export default {
         gold: {
           200: '#f3e2b3',
           300: '#ecd08a',
-          400: '#e0b85a',
-          500: '#c99a3b',
+          400: '#d6a84a',
+          500: '#c4953a',
           600: '#a87c27',
         },
         ember: {
@@ -36,9 +36,15 @@ export default {
           700: '#8c1b17',
         },
         cream: {
-          50: '#fbf8f1',
-          100: '#f4eee1',
-          200: '#e8dfcb',
+          50: '#fbf8f2',
+          100: '#f5efe4',
+          200: '#ebe2d2',
+          300: '#dccfb9',
+        },
+        wine: {
+          600: '#8f2225',
+          700: '#7a1c1f',
+          800: '#5f1517',
         },
         basil: {
           500: '#3f7d3a',
@@ -58,13 +64,13 @@ export default {
         },
       },
       fontFamily: {
-        display: ['"Cormorant Garamond"', '"Cormorant"', 'Georgia', 'serif'],
-        script: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-        sans: ['Jost', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+        display: ['"DM Serif Display"', 'Georgia', 'serif'],
+        script: ['"DM Serif Display"', 'Georgia', 'serif'],
+        sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
       },
       fontSize: {
-        hero: ['clamp(3rem, 8.5vw, 7rem)', { lineHeight: '0.98', letterSpacing: '-0.01em' }],
-        section: ['clamp(2.3rem, 4.6vw, 3.75rem)', { lineHeight: '1.05', letterSpacing: '-0.005em' }],
+        hero: ['clamp(2.9rem, 7.4vw, 6.25rem)', { lineHeight: '1.02', letterSpacing: '-0.015em' }],
+        section: ['clamp(2.1rem, 4.2vw, 3.4rem)', { lineHeight: '1.08', letterSpacing: '-0.01em' }],
       },
       spacing: {
         section: 'clamp(4.5rem, 9vw, 8rem)',
@@ -75,12 +81,13 @@ export default {
         site: '80rem',
       },
       borderRadius: {
-        card: '1.25rem',
+        card: '1.5rem',
         blob: '58% 42% 55% 45% / 45% 52% 48% 55%',
       },
       boxShadow: {
-        card: '0 10px 30px -12px rgb(11 11 12 / 0.25)',
-        'card-hover': '0 24px 48px -16px rgb(11 11 12 / 0.45)',
+        card: '0 18px 40px -20px rgb(20 16 12 / 0.35)',
+        'card-hover': '0 30px 60px -22px rgb(20 16 12 / 0.5)',
+        gold: '0 12px 30px -10px rgb(200 151 58 / 0.65)',
         glow: '0 0 80px 10px rgb(224 184 90 / 0.25)',
       },
       transitionTimingFunction: {

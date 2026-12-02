@@ -13,15 +13,13 @@ export const hero = {
   },
 }
 
-/** Mosaic: one large dish with a caption, then a checkerboard of text tiles and photos. */
-export const mosaic = {
-  feature: { item: findItem('chanfana'), photo: photos.chanfanaServir },
-  tiles: [
-    { item: findItem('filete-sardinha'), photo: photos.sardinha },
-    { item: findItem('lombinho-duroc'), photo: photos.lombinho },
-    { item: findItem('arroz-caldoso-bacalhau'), photo: photos.arrozCaldosoTacho },
-  ],
-}
+/** "Os favoritos da casa": large photo cards. */
+export const favorites: { item: MenuItem; photo: Photo }[] = [
+  { item: findItem('chanfana'), photo: photos.chanfanaServir },
+  { item: findItem('filete-sardinha'), photo: photos.sardinha },
+  { item: findItem('arroz-caldoso-bacalhau'), photo: photos.arrozCaldosoTacho },
+  { item: findItem('lombinho-duroc'), photo: photos.lombinho },
+]
 
 /** "A nossa carta": two columns around a tall photo. */
 export const showcase: { left: MenuItem[]; right: MenuItem[]; photo: Photo; alt: string } = {
@@ -30,16 +28,6 @@ export const showcase: { left: MenuItem[]; right: MenuItem[]; photo: Photo; alt:
   photo: photos.saladaPreparo,
   alt: 'Mãos a temperar uma salada na cozinha do no Tacho',
 }
-
-/** Words that scroll across the band under the menu. */
-export const marqueeWords = ['Chanfana', 'Cozido à Portuguesa', 'Bacalhau', 'Caldo Verde', 'Arroz de Tacho', 'Charcutaria', 'Vinhos do Dão', 'Bairrada']
-
-export const services: { icon: 'whatsapp' | 'pin' | 'clock' | 'calendar'; title: string; text: string }[] = [
-  { icon: 'whatsapp', title: 'Reservas fáceis', text: 'Peça a sua mesa por WhatsApp ou telefone; confirmamos de seguida.' },
-  { icon: 'pin', title: 'Baixa de Coimbra', text: 'Rua da Moeda, 20, no coração da Baixa de Coimbra.' },
-  { icon: 'clock', title: 'Almoço e jantar', text: 'De terça a sábado, ao almoço e ao jantar.' },
-  { icon: 'calendar', title: 'Fins de semana temáticos', text: 'Cozido à Portuguesa, Semana do Bacalhau e outras datas no Instagram.' },
-]
 
 /** Split band with the round photo (the reference's "delivery" block). */
 export const cozido = {

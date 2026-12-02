@@ -2,7 +2,7 @@
 
 Site do **no Tacho** (Rua da Moeda, 20, 3000-282 Coimbra). React 18 + Vite + TypeScript + Tailwind CSS + Framer Motion.
 
-Design escuro e elegante (fundo carvão, dourado do logótipo), com fontes **Cormorant Garamond** (títulos) e **Jost** (texto e etiquetas). Página inicial: barra de topo, menu com o logótipo ao centro, vídeo promocional em ecrã inteiro (`public/videos/hero-desktop.mp4` e `hero-mobile.mp4`, gerados por `scripts/build_hero_video.sh` a partir das fotos dos vídeos do restaurante), mosaico de pratos, carta em duas colunas com foto ao centro, faixa animada, serviços, Fim de semana do Cozido, galeria, reservas por WhatsApp, vídeos e crítica do @prato.aprato, novidades, faixa do Instagram e rodapé com subscrição. Componentes em `src/components/home/`.
+Design com secções escuras e creme alternadas, cartões arredondados, botões em pílula e o dourado do logótipo; fontes **DM Serif Display** (títulos) e **Inter** (texto). Página inicial: barra de topo, menu com o logótipo ao centro, vídeo promocional em ecrã inteiro (`public/videos/hero-desktop.mp4` e `hero-mobile.mp4`, gerados por `scripts/build_hero_video.sh` a partir das fotos dos vídeos do restaurante), mosaico de pratos, carta em duas colunas com foto ao centro, faixa animada, serviços, Fim de semana do Cozido, galeria, reservas por WhatsApp, vídeos e crítica do @prato.aprato, novidades, faixa do Instagram e rodapé com subscrição. Componentes em `src/components/home/`.
 
 ## Começar
 

@@ -68,7 +68,7 @@ export function MenuToolbar({ view, onViewChange, query, onQueryChange, onPrint,
                 type="button"
                 aria-pressed={view === v.id}
                 onClick={() => onViewChange(v.id)}
-                className={`inline-flex items-center gap-2 rounded-full px-3 py-2 font-display sm:px-4 text-sm font-semibold transition-colors ${
+                className={`inline-flex items-center gap-2 rounded-full px-3 py-2 font-display sm:px-4 text-sm transition-colors ${
                   view === v.id ? 'bg-gold-400 text-ink-950' : 'text-cream-50/80 hover:text-gold-300'
                 }`}
               >

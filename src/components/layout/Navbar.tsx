@@ -16,7 +16,7 @@ function NavItem({ href, label, current }: { href: string; label: string; curren
       <a
         href={href}
         aria-current={active ? 'page' : undefined}
-        className={`group relative py-2 text-xs font-medium uppercase tracking-[0.22em] transition-colors hover:text-gold-400 ${active ? 'text-gold-400' : 'text-cream-50/90'}`}
+        className={`group relative py-2 text-[0.92rem] font-medium transition-colors hover:text-gold-300 ${active ? 'text-gold-300' : 'text-cream-50/85'}`}
       >
         {label}
         <span
@@ -48,7 +48,7 @@ export function Navbar({ current }: { current?: string }) {
   return (
     <header className="fixed inset-x-0 top-0 z-50 print:hidden">
       <div
-        className={`hidden border-b border-cream-50/10 text-[0.7rem] text-cream-100/70 transition-[margin,opacity] duration-300 lg:block ${
+        className={`hidden border-b border-cream-50/10 text-[0.78rem] text-cream-100/75 transition-[margin,opacity] duration-300 lg:block ${
           solid ? '-mt-10 opacity-0' : 'mt-0 opacity-100'
         }`}
       >
@@ -75,7 +75,7 @@ export function Navbar({ current }: { current?: string }) {
 
       <div
         className={`transition-[background-color,box-shadow,backdrop-filter] duration-300 ${
-          solid ? 'bg-ink-950/95 shadow-card backdrop-blur-md' : 'bg-gradient-to-b from-ink-950/70 to-transparent'
+          solid ? 'bg-ink-950/80 shadow-card backdrop-blur-xl' : 'bg-gradient-to-b from-ink-950/60 to-transparent'
         }`}
       >
         <div className="container-site grid h-nav grid-cols-[1fr_auto_1fr] items-center gap-4">
@@ -100,8 +100,8 @@ export function Navbar({ current }: { current?: string }) {
                 ))}
               </ul>
             </nav>
-            <ButtonLink href="/#reservas" className="hidden px-5 py-2.5 sm:inline-flex">
-              Reservar
+            <ButtonLink href="/#reservas" className="hidden !py-2.5 !text-sm sm:inline-flex">
+              Reservar mesa
             </ButtonLink>
             <button
               type="button"
@@ -135,7 +135,7 @@ export function Navbar({ current }: { current?: string }) {
                     href={link.href}
                     onClick={() => setOpen(false)}
                     aria-current={link.href === current ? 'page' : undefined}
-                    className={`block py-3 font-display text-2xl hover:text-gold-400 ${
+                    className={`block py-3 font-display text-3xl hover:text-gold-400 ${
                       link.href === current ? 'text-gold-400' : 'text-cream-50'
                     }`}
                   >
@@ -144,7 +144,7 @@ export function Navbar({ current }: { current?: string }) {
                 </li>
               ))}
               <li className="pt-3">
-                <ButtonLink href="/#reservas" onClick={() => setOpen(false)} className="w-full">
+                <ButtonLink href="/#reservas" onClick={() => setOpen(false)} arrow className="w-full justify-between">
                   Reservar mesa
                 </ButtonLink>
               </li>
