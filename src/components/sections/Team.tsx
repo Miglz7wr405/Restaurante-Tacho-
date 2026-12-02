@@ -11,9 +11,9 @@ export function Team() {
       <div className="container-site">
         <SectionHeading
           id="equipa-title"
-          script="A nossa equipa"
-          title="Quem faz o Bom Paladar"
-          text="Da cozinha ao bar, uma equipa que trata cada prato e cada cocktail como se fosse para casa."
+          script="A nossa casa"
+          title="Quem faz o no Tacho"
+          text="Cozinhar bem começa muito antes de o prato chegar à mesa: no produto, no tacho e na sala."
         />
 
         <RevealGroup as="ul" className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">

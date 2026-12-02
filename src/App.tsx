@@ -10,6 +10,7 @@ import { Promos } from './components/sections/Promos'
 import { Reservation } from './components/sections/Reservation'
 import { Takeaway } from './components/sections/Takeaway'
 import { Team } from './components/sections/Team'
+import { Videos } from './components/sections/Videos'
 
 export default function App() {
   return (
@@ -22,6 +23,7 @@ export default function App() {
       <Promos />
       <Takeaway />
       <Team />
+      <Videos />
       <Reservation />
       <News />
       <Newsletter />

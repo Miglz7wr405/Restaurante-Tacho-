@@ -13,13 +13,13 @@ interface PageSeo {
 const PAGES: Record<'home' | 'menu', PageSeo> = {
   home: {
     path: '/',
-    title: `${restaurant.legalName} | Buffet, Massas, Cocktails e Vinhos em Quelimane`,
+    title: `${restaurant.legalName} | Restaurante em Coimbra, Rua da Moeda`,
     description: restaurant.description,
   },
   menu: {
     path: MENU_URL,
-    title: `Menu | ${restaurant.legalName}, Quelimane`,
-    description: `Menu do ${restaurant.legalName}: buffet a partir de 1.500 MT por pessoa, massas, lasanhas, cocktails e carta de vinhos. ${menuItemCount} opções com preços em meticais.`,
+    title: `Menu | ${restaurant.legalName}, Coimbra`,
+    description: `Menu do ${restaurant.legalName}: chanfana, cozido à portuguesa, filete de sardinha com arroz de amêijoa, croquetes de fumeiro, charcutaria e vinhos portugueses. ${menuItemCount} opções.`,
   },
 }
 
@@ -35,8 +35,10 @@ function jsonLd() {
     slogan: restaurant.slogan,
     url: `${siteUrl}/`,
     image: `${siteUrl}/og-image.png`,
+    sameAs: [restaurant.instagram],
+    foundingDate: String(restaurant.founded),
     telephone: restaurant.phone.display.replace(/\s/g, ''),
-    servesCuisine: ['Moçambicana', 'Portuguesa', 'Mariscos', 'Massas', 'Grelhados', 'Cocktails'],
+    servesCuisine: ['Portuguesa', 'Regional', 'Petiscos', 'Grelhados'],
     priceRange: `${formatPrice(Math.min(...prices))} – ${formatPrice(Math.max(...prices))}`,
     currenciesAccepted: restaurant.currency,
     acceptsReservations: true,
@@ -44,6 +46,7 @@ function jsonLd() {
     address: {
       '@type': 'PostalAddress',
       streetAddress: address.street,
+      postalCode: address.postalCode,
       addressLocality: address.city,
       addressRegion: address.region,
       addressCountry: address.countryCode,
@@ -56,7 +59,7 @@ function jsonLd() {
     ),
     hasMenu: {
       '@type': 'Menu',
-      name: 'Menu Bom Paladar',
+      name: 'Menu no Tacho',
       url: `${siteUrl}${MENU_URL}`,
       inLanguage: 'pt',
       hasMenuSection: menuSections.map((section) => ({
@@ -106,7 +109,7 @@ function headTags(page: PageSeo) {
 /** Injects per-page meta tags + JSON-LD from src/content and emits sitemap.xml / robots.txt, so SEO never drifts from the content. */
 export function seoPlugin(): Plugin {
   return {
-    name: 'bom-paladar-seo',
+    name: 'no-tacho-seo',
     transformIndexHtml(html, ctx) {
       const page = /(^|\/)menu\/(index\.html)?$/.test(ctx.path) ? PAGES.menu : PAGES.home
       return html.replace('<!-- %SEO% -->', headTags(page))

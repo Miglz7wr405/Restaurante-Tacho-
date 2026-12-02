@@ -1,7 +1,7 @@
 import { findSection } from '@/content/menu'
 import { MENU_URL, navLinks, phones, restaurant, socials } from '@/content/restaurant'
 
-const FOOTER_SECTIONS = ['mariscos-peixes', 'aves-carnes', 'buffet', 'massas', 'cocktails', 'drinks-gin', 'vinhos-tintos'].map(findSection)
+const FOOTER_SECTIONS = ['entradas', 'charcutaria', 'carnes', 'peixe', 'tachos', 'sobremesas', 'vinhos'].map(findSection)
 import { Icon } from '../ui/Icon'
 import { Logo } from '../ui/Logo'
 
@@ -76,7 +76,7 @@ export function Footer() {
             <li className="flex gap-3">
               <Icon name="pin" className="h-5 w-5 shrink-0 text-gold-400" />
               <a href={restaurant.mapsUrl} target="_blank" rel="noopener noreferrer" className="hover:text-gold-300">
-                {address.street}, {address.city}, {address.country}
+                {address.street}, {address.postalCode} {address.city}
               </a>
             </li>
             {phones.map((p) => (

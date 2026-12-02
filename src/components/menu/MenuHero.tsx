@@ -6,9 +6,9 @@ import { Reveal, RevealGroup } from '../ui/Reveal'
 import { Visual } from '../ui/Visual'
 
 const SHOWCASE: { photo: Photo; alt: string; className: string }[] = [
-  { photo: photos.galinhaZambeziana, alt: 'Galinha à Zambeziana', className: 'left-[2%] top-[18%] w-40 xl:w-52 animate-float-slow' },
-  { photo: photos.lagostaGrelhada, alt: 'Lagosta grelhada', className: 'right-[3%] top-[12%] w-44 xl:w-56 animate-float' },
-  { photo: photos.mojito, alt: 'Mojito', className: 'right-[16%] bottom-[-8%] w-28 xl:w-36 animate-float' },
+  { photo: photos.croquetes, alt: 'Croquetes de fumeiro', className: 'left-[2%] top-[18%] w-40 xl:w-52 animate-float-slow' },
+  { photo: photos.chanfana, alt: 'Chanfana', className: 'right-[3%] top-[12%] w-44 xl:w-56 animate-float' },
+  { photo: photos.caldoVerde, alt: 'Caldo verde', className: 'right-[16%] bottom-[-8%] w-28 xl:w-36 animate-float' },
 ]
 
 export function MenuHero() {
@@ -29,7 +29,7 @@ export function MenuHero() {
         </Reveal>
         <Reveal>
           <p className="mt-4 text-lg text-cream-100/85">
-            {menuItemCount} pratos e bebidas em {menuSections.length} secções. Preços em meticais (MT).
+            {menuItemCount} pratos e bebidas em {menuSections.length} secções. Preços em euros.
           </p>
         </Reveal>
         <Reveal>

@@ -22,7 +22,7 @@ export function PopularMenu() {
           tone="dark"
           script="O nosso menu"
           title="Os mais pedidos"
-          text="Preços em meticais (MT). Pergunte ao empregado pelas sugestões do dia."
+          text="Preços em euros. Pergunte na sala pelas sugestões do dia."
         />
 
         <div className="mt-10 flex justify-center">

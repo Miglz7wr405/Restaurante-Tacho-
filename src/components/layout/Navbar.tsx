@@ -30,7 +30,7 @@ export function Navbar({ current }: { current?: string }) {
       }`}
     >
       <div className="container-site flex h-nav items-center justify-between gap-4">
-        <a href="/#inicio" aria-label="Bom Paladar, voltar ao início" className="shrink-0">
+        <a href="/#inicio" aria-label="no Tacho, voltar ao início" className="shrink-0">
           <Logo />
         </a>
 

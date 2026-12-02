@@ -1,61 +1,65 @@
 import type { DaySchedule, SocialLink } from './types'
 
-const phoneDigits = '258840624560'
+// Number listed for reservations on Coimbra guides; confirm with the restaurant (see README).
+const phoneDigits = '351911925961'
 
 export const restaurant = {
-  name: 'Bom Paladar',
-  legalName: 'Bom Paladar Restaurante & Bar',
-  tagline: 'Restaurante & Bar',
+  name: 'no Tacho',
+  legalName: 'no Tacho · Cozinha Portuguesa',
+  tagline: 'Cozinha portuguesa',
   description:
-    'Restaurante & Bar em Quelimane com buffet de comida moçambicana e mariscos, massas, lasanhas, cocktails de assinatura e uma carta de vinhos.',
+    'Restaurante de cozinha portuguesa na Baixa de Coimbra, na Rua da Moeda. Chanfana, cozido à portuguesa, bacalhau, arrozes de tacho, charcutaria portuguesa e ibérica e uma carta de vinhos portugueses.',
   // TODO: replace with the final production domain before deploying (used in canonical, OG, sitemap).
-  siteUrl: 'https://bompaladar.co.mz',
-  locale: 'pt_MZ',
-  currency: 'MZN',
+  siteUrl: 'https://notacho.pt',
+  locale: 'pt_PT',
+  currency: 'EUR',
+  founded: 2018,
   address: {
-    street: 'Rua Robert Mugabe',
-    city: 'Quelimane',
-    region: 'Zambézia',
-    country: 'Moçambique',
-    countryCode: 'MZ',
+    street: 'Rua da Moeda, 20',
+    postalCode: '3000-282',
+    city: 'Coimbra',
+    region: 'Coimbra',
+    country: 'Portugal',
+    countryCode: 'PT',
   },
-  // Reservations, WhatsApp and the newsletter go to this number.
+  // Reservations and WhatsApp go to this number.
   phone: {
-    label: 'Reservas e WhatsApp',
-    display: '+258 84 062 4560',
+    label: 'Reservas',
+    display: '+351 911 925 961',
     href: `tel:+${phoneDigits}`,
     whatsapp: `https://wa.me/${phoneDigits}`,
   },
-  // The number printed on the menus; calls only.
-  reception: {
-    label: 'Recepção',
-    display: '+258 87 062 4564',
-    href: 'tel:+258870624564',
-  },
-  mapsUrl:
-    'https://www.google.com/maps/search/?api=1&query=Bom%20Paladar%20Restaurante%20%26%20Bar%2C%20Rua%20Robert%20Mugabe%2C%20Quelimane',
-  rating: { value: 4.3, count: 6, source: 'Google' },
-  highlight: 'Serve ótimos cocktails',
-  slogan: 'Sabor, qualidade e boa companhia!',
-  // Only the closing time (23:00) is confirmed. Set `opens` (e.g. '10:00') and check the days once confirmed.
+  instagram: 'https://www.instagram.com/no_tacho/',
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=no%20Tacho%2C%20Rua%20da%20Moeda%2020%2C%20Coimbra',
+  highlight: 'Desde 2018 na Baixa de Coimbra',
+  slogan: 'Sabores de tradição, no Tacho',
+  // From Coimbra restaurant guides; Sunday lunch is when the weekend Cozido is served. Confirm with the restaurant.
   hours: [
     {
-      days: 'Todos os dias',
-      schemaDays: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-      closes: '23:00',
+      days: 'Terça a sábado',
+      schemaDays: ['Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+      opens: '12:30',
+      closes: '15:00',
+    },
+    {
+      days: 'Terça a sábado (jantar)',
+      schemaDays: ['Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+      opens: '19:00',
+      closes: '22:00',
     },
   ] as DaySchedule[],
+  hoursSummary: 'Ter–Sáb · 12:30–15:00 e 19:00–22:00',
 }
 
-export const phones = [restaurant.phone, restaurant.reception]
+export const phones = [restaurant.phone]
 
-// Add Facebook / Instagram here once confirmed; empty hrefs are not rendered.
+// Empty hrefs are not rendered.
 export const socials: SocialLink[] = [
+  { label: 'Instagram', href: restaurant.instagram, icon: 'instagram' },
   { label: 'WhatsApp', href: restaurant.phone.whatsapp, icon: 'whatsapp' },
   { label: 'Google Maps', href: restaurant.mapsUrl, icon: 'maps' },
   { label: 'Ligar', href: restaurant.phone.href, icon: 'phone' },
   { label: 'Facebook', href: '', icon: 'facebook' },
-  { label: 'Instagram', href: '', icon: 'instagram' },
 ]
 
 // Absolute so they work from both pages; on "/" they stay same-document scrolls.
@@ -63,7 +67,8 @@ export const navLinks = [
   { label: 'Início', href: '/#inicio' },
   { label: 'Menu', href: '/menu/' },
   { label: 'Destaques', href: '/#destaques' },
-  { label: 'Equipa', href: '/#equipa' },
+  { label: 'A Casa', href: '/#equipa' },
+  { label: 'Vídeos', href: '/#videos' },
   { label: 'Novidades', href: '/#novidades' },
   { label: 'Contactos', href: '#contactos' },
 ] as const
@@ -71,11 +76,13 @@ export const navLinks = [
 export const MENU_URL = '/menu/'
 export const RESERVE_URL = '/#reservas'
 
+/** Euro, Portuguese style: "10,50 €", "8 €". */
 export function formatPrice(value: number): string {
-  return `${Math.round(value).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.')} MT`
+  const fixed = Number.isInteger(value) ? String(value) : value.toFixed(2).replace('.', ',')
+  return `${fixed} €`
 }
 
-/** Items without a printed price (e.g. shots) are priced at the bar. */
+/** Items without a confirmed price are shown as "Consultar". */
 export function formatItemPrice(value: number | undefined): string {
   return value === undefined ? 'Consultar' : formatPrice(value)
 }

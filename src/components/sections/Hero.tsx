@@ -102,7 +102,7 @@ export function Hero() {
       id="inicio"
       ref={sectionRef}
       aria-roledescription="carrossel"
-      aria-label="Destaques do Bom Paladar"
+      aria-label="Destaques do no Tacho"
       className="relative isolate flex min-h-[100svh] items-center overflow-hidden bg-ink-950 pb-24 pt-nav text-cream-50"
       onMouseEnter={() => setHoverPaused(true)}
       onMouseLeave={() => setHoverPaused(false)}
@@ -173,10 +173,9 @@ export function Hero() {
           </AnimatePresence>
 
           <p className="mt-8 flex items-center gap-2 text-sm text-cream-100/75">
-            <Icon name="star" className="h-4 w-4 text-gold-400" />
+            <Icon name="pin" className="h-4 w-4 text-gold-400" />
             <span>
-              <strong className="text-cream-50">{restaurant.rating.value.toLocaleString('pt-PT')}</strong> no{' '}
-              {restaurant.rating.source} · Aberto até às {restaurant.hours[0]?.closes}
+              <strong className="text-cream-50">{restaurant.address.street}, {restaurant.address.city}</strong> · {restaurant.hoursSummary}
             </span>
           </p>
         </div>

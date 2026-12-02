@@ -74,7 +74,7 @@ export default function MenuPage() {
 
       <section aria-label="Bebidas e reservas" className="bg-ink-900 py-14 text-center text-cream-50 print:hidden">
         <div className="container-site mx-auto max-w-2xl">
-          <p className="font-script text-3xl text-gold-400">Bar</p>
+          <p className="font-script text-3xl text-gold-400">Vinhos</p>
           <p className="mt-2 text-cream-100/85">{barNote}</p>
           <p className="mt-2 text-sm text-cream-100/60">{priceNote}</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
@@ -82,10 +82,7 @@ export default function MenuPage() {
               Reservar mesa
             </ButtonLink>
             <ButtonLink href={restaurant.phone.href} variant="outline">
-              Encomendar: {restaurant.phone.display}
-            </ButtonLink>
-            <ButtonLink href={restaurant.reception.href} variant="outline">
-              {restaurant.reception.label}: {restaurant.reception.display}
+              {restaurant.phone.label}: {restaurant.phone.display}
             </ButtonLink>
           </div>
         </div>

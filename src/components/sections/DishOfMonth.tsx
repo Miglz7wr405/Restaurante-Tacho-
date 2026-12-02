@@ -34,10 +34,14 @@ export function DishOfMonth() {
             ))}
           </ul>
           <div className="mt-8 flex flex-wrap items-center gap-6">
-            <p className="font-display text-5xl font-bold text-ember-600">
-              {formatItemPrice(item.price)}
-              {item.priceUnit && <span className="ml-2 text-xl font-semibold text-ink-900">{item.priceUnit}</span>}
-            </p>
+            {item.price !== undefined ? (
+              <p className="font-display text-5xl font-bold text-ember-600">
+                {formatItemPrice(item.price)}
+                {item.priceUnit && <span className="ml-2 text-xl font-semibold text-ink-900">{item.priceUnit}</span>}
+              </p>
+            ) : (
+              <p className="font-script text-4xl text-ember-600">Feita no tacho</p>
+            )}
             <ButtonLink href="/#reservas" variant="dark" arrow>
               Reservar mesa
             </ButtonLink>

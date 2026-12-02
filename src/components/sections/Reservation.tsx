@@ -12,7 +12,7 @@ const EMPTY: ReservationData = { name: '', phone: '', date: '', time: '', guests
 
 const FIELDS: { key: keyof ReservationData; label: string; type: string; autoComplete?: string; placeholder?: string }[] = [
   { key: 'name', label: 'Nome', type: 'text', autoComplete: 'name', placeholder: 'O seu nome' },
-  { key: 'phone', label: 'Telefone', type: 'tel', autoComplete: 'tel', placeholder: '+258 84 123 4567' },
+  { key: 'phone', label: 'Telefone', type: 'tel', autoComplete: 'tel', placeholder: '+351 912 345 678' },
   { key: 'date', label: 'Data', type: 'date' },
   { key: 'time', label: 'Hora', type: 'time' },
 ]
@@ -65,10 +65,10 @@ export function Reservation() {
           className="brick-wall relative isolate flex min-h-[22rem] flex-col justify-end overflow-hidden rounded-card p-8 text-cream-50 md:p-10"
         >
           <div className="absolute -right-10 -top-6 -z-10 w-[70%] max-w-sm animate-float-slow" aria-hidden="true">
-            <Visual visual={{ art: 'seafood', photo: photos.camaraoTigre, alt: '' }} sizes="24rem" className="photo-fade h-full w-full object-cover" />
+            <Visual visual={{ art: 'seafood', photo: photos.chanfanaServir, alt: '' }} sizes="24rem" className="photo-fade h-full w-full object-cover" />
           </div>
           <div className="absolute right-[38%] top-[26%] -z-10 w-[32%] max-w-[10rem] animate-float" aria-hidden="true">
-            <Visual visual={{ art: 'cocktail', tint: 'blue', photo: photos.mojito, alt: '' }} sizes="10rem" className="photo-fade h-full w-full object-cover" />
+            <Visual visual={{ art: 'grill', photo: photos.croquetes, alt: '' }} sizes="10rem" className="photo-fade h-full w-full object-cover" />
           </div>
           <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink-950 via-ink-950/60 to-transparent" aria-hidden="true" />
           <p className="font-script text-4xl text-gold-400">Reserve a sua mesa</p>
@@ -79,7 +79,7 @@ export function Reservation() {
             </li>
             <li className="flex items-center gap-3">
               <Icon name="clock" className="h-5 w-5 text-gold-400" />
-              Aberto até às {restaurant.hours[0]?.closes}
+              {restaurant.hoursSummary}
             </li>
             {phones.map((p) => (
               <li key={p.href} className="flex items-center gap-3">

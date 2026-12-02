@@ -1,0 +1,1 @@
+delogo=x=500:y=290:w=180:h=100:enable='between(t,0,9.35)+between(t,16.8,24.6)+between(t,31.9,39.8)',delogo=x=70:y=830:w=190:h=105:enable='between(t,9.1,17.1)+between(t,24.3,32.3)+between(t,39.5,45)',scale=540:960
