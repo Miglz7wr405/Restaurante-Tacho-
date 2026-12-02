@@ -1,7 +1,7 @@
 import type { Config } from 'tailwindcss'
 import plugin from 'tailwindcss/plugin'
 
-// Brand tokens taken from the physical Bom Paladar menus: black boards, gold script, red accent.
+// no Tacho: dark, warm restaurant palette with the gold of the logo.
 export default {
   content: ['./index.html', './src/**/*.{ts,tsx}'],
   theme: {
@@ -15,11 +15,12 @@ export default {
     extend: {
       colors: {
         ink: {
-          950: '#0b0b0c',
-          900: '#131315',
-          800: '#1c1c1f',
-          700: '#2a2a2e',
-          600: '#4a4a50',
+          950: '#0e0d0c',
+          900: '#151413',
+          850: '#1a1918',
+          800: '#201f1d',
+          700: '#2b2927',
+          600: '#4a4744',
         },
         gold: {
           200: '#f3e2b3',
@@ -57,13 +58,13 @@ export default {
         },
       },
       fontFamily: {
-        display: ['Oswald', 'Impact', 'Arial Narrow', 'sans-serif'],
-        script: ['"Great Vibes"', 'cursive'],
-        sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+        display: ['"Playfair Display"', 'Georgia', 'serif'],
+        script: ['Allura', 'cursive'],
+        sans: ['Manrope', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
       },
       fontSize: {
-        hero: ['clamp(2.75rem, 7vw, 6.25rem)', { lineHeight: '0.95', letterSpacing: '-0.01em' }],
-        section: ['clamp(2rem, 4.2vw, 3.25rem)', { lineHeight: '1.05' }],
+        hero: ['clamp(2.6rem, 6.2vw, 5.5rem)', { lineHeight: '1.02', letterSpacing: '0.01em' }],
+        section: ['clamp(1.9rem, 3.6vw, 3rem)', { lineHeight: '1.12', letterSpacing: '0.02em' }],
       },
       spacing: {
         section: 'clamp(4.5rem, 9vw, 8rem)',
@@ -93,6 +94,13 @@ export default {
         'spin-slow': {
           to: { transform: 'rotate(360deg)' },
         },
+        kenburns: {
+          from: { transform: 'scale(1.02)' },
+          to: { transform: 'scale(1.14)' },
+        },
+        marquee: {
+          to: { transform: 'translateX(-50%)' },
+        },
         progress: {
           from: { transform: 'scaleX(0)' },
           to: { transform: 'scaleX(1)' },
@@ -102,8 +110,10 @@ export default {
         float: 'float 6s ease-in-out infinite',
         'float-slow': 'float 9s ease-in-out infinite',
         'spin-slow': 'spin-slow 40s linear infinite',
+        kenburns: 'kenburns 9s ease-out forwards',
+        marquee: 'marquee 40s linear infinite',
         // Must match SLIDE_MS in Hero.tsx.
-        'slide-progress': 'progress 5s linear forwards',
+        'slide-progress': 'progress 7s linear forwards',
       },
     },
   },

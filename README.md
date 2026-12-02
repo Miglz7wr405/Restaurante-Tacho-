@@ -1,6 +1,8 @@
 # no Tacho · Cozinha Portuguesa
 
-Site do **no Tacho** (Rua da Moeda, 20, 3000-282 Coimbra). Mesmo design e animações do site do Bom Paladar: React 18 + Vite + TypeScript + Tailwind CSS + Framer Motion + GSAP ScrollTrigger.
+Site do **no Tacho** (Rua da Moeda, 20, 3000-282 Coimbra). React 18 + Vite + TypeScript + Tailwind CSS + Framer Motion.
+
+Design escuro e elegante (fundo carvão, dourado do logótipo), com fontes **Playfair Display** (títulos), **Manrope** (texto) e **Allura** (detalhes manuscritos). Página inicial: barra de topo, menu com o logótipo ao centro, hero com fotos em ecrã inteiro, "A nossa casa", mosaico de pratos, carta em duas colunas com foto ao centro, faixa animada, serviços, Fim de semana do Cozido, galeria, reservas por WhatsApp, vídeos e crítica do @prato.aprato, novidades, faixa do Instagram e rodapé com subscrição. Componentes em `src/components/home/`.
 
 ## Começar
 
@@ -22,7 +24,7 @@ Todo o conteúdo está em `src/content/`:
 | `restaurant.ts` | Nome, morada, telefone/WhatsApp, Instagram, horário, domínio |
 | `menu.ts` | Carta: Entradas & Petiscos, Sopas, Charcutaria, Carnes, Peixe & Bacalhau, Tachos & Arrozes, Sobremesas, Vinhos. Preço em euros; sem preço = "Consultar" |
 | `photos.ts` | Catálogo de fotos |
-| `home.ts` | Slides do hero, categorias, sugestão da casa, destaques, "Os mais pedidos", promoções, faixa do Cozido, a casa (equipa), novidades e vídeos |
+| `home.ts` | Slides do hero, pilares da casa, mosaico, carta da página inicial, serviços, Cozido, galeria, faixa do Instagram, novidades, vídeos e crítica |
 
 ## Fotos e vídeos
 

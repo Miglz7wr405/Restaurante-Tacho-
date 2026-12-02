@@ -1,32 +1,32 @@
 import { AppShell } from './components/layout/AppShell'
-import { Categories } from './components/sections/Categories'
-import { DishOfMonth } from './components/sections/DishOfMonth'
-import { Featured } from './components/sections/Featured'
-import { Hero } from './components/sections/Hero'
-import { News } from './components/sections/News'
-import { Newsletter } from './components/sections/Newsletter'
-import { PopularMenu } from './components/sections/PopularMenu'
-import { Promos } from './components/sections/Promos'
-import { Reservation } from './components/sections/Reservation'
-import { Takeaway } from './components/sections/Takeaway'
-import { Team } from './components/sections/Team'
-import { Videos } from './components/sections/Videos'
+import { About } from './components/home/About'
+import { CozidoBand } from './components/home/CozidoBand'
+import { DishMosaic } from './components/home/DishMosaic'
+import { Gallery } from './components/home/Gallery'
+import { HeroSlider } from './components/home/HeroSlider'
+import { InstagramStrip } from './components/home/InstagramStrip'
+import { Marquee } from './components/home/Marquee'
+import { MenuShowcase } from './components/home/MenuShowcase'
+import { NewsGrid } from './components/home/NewsGrid'
+import { Reservation } from './components/home/Reservation'
+import { Services } from './components/home/Services'
+import { VideosReview } from './components/home/VideosReview'
 
 export default function App() {
   return (
     <AppShell>
-      <Hero />
-      <Categories />
-      <DishOfMonth />
-      <Featured />
-      <PopularMenu />
-      <Promos />
-      <Takeaway />
-      <Team />
-      <Videos />
+      <HeroSlider />
+      <About />
+      <DishMosaic />
+      <MenuShowcase />
+      <Marquee />
+      <Services />
+      <CozidoBand />
+      <Gallery />
       <Reservation />
-      <News />
-      <Newsletter />
+      <VideosReview />
+      <NewsGrid />
+      <InstagramStrip />
     </AppShell>
   )
 }

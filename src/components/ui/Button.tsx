@@ -4,14 +4,14 @@ import { Icon } from './Icon'
 type Variant = 'primary' | 'gold' | 'outline' | 'dark'
 
 const VARIANTS: Record<Variant, string> = {
-  primary: 'btn-slide bg-ember-500 text-white before:bg-ember-700',
+  primary: 'btn-slide bg-gold-500 text-ink-950 before:bg-cream-50',
   gold: 'btn-slide bg-gold-400 text-ink-950 before:bg-cream-50',
-  outline: 'btn-slide border-2 border-cream-50/70 text-cream-50 before:bg-cream-50 hover:text-ink-950',
-  dark: 'btn-slide bg-ink-950 text-cream-50 before:bg-ember-500',
+  outline: 'btn-slide border border-cream-50/40 text-cream-50 before:bg-gold-500 hover:border-gold-500 hover:text-ink-950',
+  dark: 'btn-slide bg-ink-950 text-cream-50 before:bg-gold-500 hover:text-ink-950',
 }
 
 const BASE =
-  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full px-6 py-3 font-display text-sm font-semibold uppercase tracking-wider'
+  'inline-flex items-center justify-center gap-2 whitespace-nowrap px-7 py-3.5 font-sans text-xs font-bold uppercase tracking-[0.22em]'
 
 interface Common {
   variant?: Variant

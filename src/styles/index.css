@@ -9,7 +9,7 @@
   }
 
   body {
-    @apply bg-cream-50 font-sans text-ink-900 antialiased print:bg-white;
+    @apply bg-ink-950 font-sans text-cream-100 antialiased print:bg-white print:text-ink-950;
   }
 
   @page {
@@ -77,7 +77,7 @@
   }
 
   .field {
-    @apply w-full rounded-xl border border-ink-600/30 bg-white px-4 py-3 text-ink-950 placeholder:text-ink-600/80 transition-colors focus:border-gold-500 focus:outline-none focus:ring-2 focus:ring-gold-400/60;
+    @apply w-full border border-cream-50/15 bg-ink-900 px-4 py-3.5 text-cream-50 placeholder:text-cream-100/40 transition-colors [color-scheme:dark] focus:border-gold-400 focus:outline-none focus:ring-1 focus:ring-gold-400/60;
   }
 
   .wood-floor {
@@ -97,4 +97,24 @@
     background-size: 58px 58px;
     background-position: 0 2px, 4px 35px, 29px 31px, 34px 6px;
   }
+
+  /* Thin gold rules either side of a script kicker: "— Pratos de sempre —". */
+  .kicker-lines {
+    @apply inline-flex items-center gap-4;
+  }
+  .kicker-lines::before,
+  .kicker-lines::after {
+    content: '';
+    @apply h-px w-10 bg-gold-500/70 md:w-16;
+  }
+
+  .eyebrow {
+    @apply font-sans text-xs font-bold uppercase tracking-[0.3em] text-gold-400;
+  }
+
+  /* Hairline frame used on dark cards. */
+  .frame {
+    @apply border border-cream-50/10 bg-ink-900;
+  }
 }
+

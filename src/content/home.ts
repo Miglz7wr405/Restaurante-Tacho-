@@ -1,186 +1,116 @@
 import { findItem } from './menu'
 import { photos } from './photos'
-import type { CategoryLink, HeroSlide, MenuItem, NewsPost, Promo, TeamMember } from './types'
+import type { MenuItem, NewsPost, Photo } from './types'
 
-export const heroSlides: HeroSlide[] = [
+/** Full-screen hero slides (wide photos behind a dark overlay). */
+export const heroSlides: { id: string; kicker: string; title: [string, string]; text: string; photo: Photo; alt: string }[] = [
+  {
+    id: 'tradicao',
+    kicker: 'Cozinha portuguesa desde 2018',
+    title: ['Sabores de tradição', 'no Tacho'],
+    text: 'Na Rua da Moeda, na Baixa de Coimbra: chanfana, cozido, bacalhau e arrozes de tacho, feitos sem pressa.',
+    photo: photos.salaCapa,
+    alt: 'A sala do no Tacho com mesas de madeira',
+  },
+  {
+    id: 'brasa',
+    kicker: 'Tacho & brasa',
+    title: ['O fogo transforma', 'o produto faz a diferença'],
+    text: 'Alcatra de novilho Black Angus, lombinho de porco Duroc e carnes na brasa, no ponto.',
+    photo: photos.brasaCapa,
+    alt: 'Carne a grelhar sobre brasas',
+  },
   {
     id: 'chanfana',
     kicker: 'A identidade de Coimbra',
-    title: ['Chanfana', 'no Tacho'],
-    script: 'Tradição',
-    subtitle: 'Cabra assada lentamente em vinho tinto, no tacho de barro. O prato que já tem uma legião de seguidores.',
-    badge: { top: 'Desde', bottom: '2018' },
-    visual: {
-      art: 'grill',
-      photo: photos.chanfanaTacho,
-      alt: 'Chanfana servida do tacho de barro com grelos',
-    },
-    decorations: ['basil', 'pepper', 'olive', 'chili'],
-  },
-  {
-    id: 'cozido',
-    kicker: 'Fim de semana do Cozido',
-    title: ['Cozido', 'à Portuguesa'],
-    script: 'Cozido',
-    subtitle: 'Carnes, enchidos, couve, cenoura e batata. Há clássicos que merecem voltar ao prato, sábado e domingo.',
-    badge: { top: 'Sáb', bottom: '& Dom' },
-    visual: {
-      art: 'grill',
-      photo: photos.cozido,
-      alt: 'Prato de cozido à portuguesa',
-    },
-    decorations: ['basil', 'pepper', 'tomato', 'olive'],
-  },
-  {
-    id: 'bacalhau',
-    kicker: 'Peixe & Bacalhau',
-    title: ['Arroz Caldoso', 'de Bacalhau'],
-    script: 'No tacho',
-    subtitle: 'Servido no tacho, com ovo escalfado. E ainda o filete de sardinha com arroz de amêijoa.',
-    badge: { top: 'Ovo', bottom: 'escalfado' },
-    visual: {
-      art: 'seafood',
-      photo: photos.arrozCaldosoTacho,
-      alt: 'Arroz caldoso servido do tacho com uma concha',
-    },
-    decorations: ['basil', 'chili', 'olive', 'pepper'],
+    title: ['Chanfana', 'no tacho de barro'],
+    text: 'Cabra assada lentamente em vinho tinto. O prato que já tem uma legião de seguidores.',
+    photo: photos.chanfanaCapa,
+    alt: 'Chanfana servida à mesa',
   },
   {
     id: 'charcutaria',
     kicker: 'Portuguesa e ibérica',
-    title: ['Charcutaria', '& Vinhos'],
-    script: 'Petiscos',
-    subtitle: 'Presunto, cecina, enchidos e queijos, com vinhos do Dão e da Bairrada. Ao centro da mesa.',
-    badge: { top: 'Dão', bottom: 'Bairrada' },
-    visual: {
-      art: 'grill',
-      photo: photos.cecinaVinho,
-      alt: 'Cecina com queijo e um copo de vinho tinto',
-    },
-    decorations: ['olive', 'cheese', 'basil', 'pepper'],
+    title: ['Charcutaria', '& vinhos portugueses'],
+    text: 'Presunto, cecina, enchidos e queijos, com vinhos do Dão e da Bairrada, ao centro da mesa.',
+    photo: photos.tabuaCapa,
+    alt: 'Tábua de charcutaria com presunto, queijos e vinho',
   },
 ]
 
-export const categoryLinks: CategoryLink[] = [
-  { id: 'entradas', label: 'Petiscos', art: 'grill', photo: photos.croquetes, section: 'entradas' },
-  { id: 'charcutaria', label: 'Charcutaria', art: 'grill', photo: photos.tabua, section: 'charcutaria' },
-  { id: 'carnes', label: 'Carnes', art: 'grill', photo: photos.chanfana, section: 'carnes' },
-  { id: 'peixe', label: 'Peixe', art: 'seafood', photo: photos.sardinha, section: 'peixe' },
-  { id: 'tachos', label: 'Tachos', art: 'grill', photo: photos.arrozFumeiro, section: 'tachos' },
-  { id: 'sopas', label: 'Sopas', art: 'grill', photo: photos.caldoVerde, section: 'sopas' },
+/** "About" block next to the photo collage. */
+export const pillars: { icon: 'pot' | 'leaf' | 'book'; title: string; text: string }[] = [
+  {
+    icon: 'pot',
+    title: 'Cozinha de tacho',
+    text: 'Receitas portuguesas de forno lento e de barro, como se fazem em casa: chanfana, cozido, arrozes.',
+  },
+  {
+    icon: 'leaf',
+    title: 'Produto português',
+    text: 'Um bom azeite, um vinagre de qualidade e o respeito pelo sabor original dos ingredientes.',
+  },
+  {
+    icon: 'book',
+    title: 'Carta com memória',
+    text: 'Pratos que trazem consigo a memória da cozinha portuguesa, com novidades a cada estação.',
+  },
 ]
 
-export const dishOfMonth: {
-  kicker: string
-  item: MenuItem
-  text: string
-  points: string[]
-} = {
-  kicker: 'Sugestão da casa',
-  item: findItem('chanfana'),
-  text: 'A chanfana faz parte da identidade gastronómica da região de Coimbra. No no Tacho, é feita como manda a tradição: cabra, vinho tinto e muitas horas no forno, servida no barro.',
-  points: ['Tacho de barro, forno lento', 'Com batata e grelos', 'O vinho tinto certo para acompanhar'],
+/** Mosaic: one large dish with a caption, then a checkerboard of text tiles and photos. */
+export const mosaic = {
+  feature: { item: findItem('chanfana'), photo: photos.chanfanaServir },
+  tiles: [
+    { item: findItem('filete-sardinha'), photo: photos.sardinha },
+    { item: findItem('lombinho-duroc'), photo: photos.lombinho },
+    { item: findItem('arroz-caldoso-bacalhau'), photo: photos.arrozCaldosoTacho },
+  ],
 }
 
-export const featuredIds = ['chanfana', 'filete-sardinha', 'croquetes-fumeiro', 'lombinho-duroc', 'arroz-caldoso-bacalhau'] as const
-export const featured: MenuItem[] = featuredIds.map(findItem)
-
-// Home page "Os mais pedidos" tabs: a short pick per category; the full list lives on /menu/.
-export const popularTabs: { id: string; label: string; items: MenuItem[] }[] = [
-  {
-    id: 'pratos',
-    label: 'Pratos',
-    items: ['chanfana', 'rabo-boi', 'lombinho-duroc', 'alcatra-novilho', 'filete-sardinha', 'arroz-caldoso-bacalhau'],
-  },
-  {
-    id: 'petiscos',
-    label: 'Petiscos',
-    items: ['croquetes-fumeiro', 'tartaro-carapau', 'tabua-charcutaria', 'presunto', 'cecina', 'salada-casa'],
-  },
-  {
-    id: 'tachos',
-    label: 'Tachos & Sopas',
-    items: ['cozido', 'arroz-fumeiro', 'tacho-barro', 'caldo-verde', 'sopa-dia', 'bacalhau-tradicao'],
-  },
-  {
-    id: 'vinhos',
-    label: 'Vinhos & Doces',
-    items: ['ramalhosa', 'quinta-ribeirinho', 'vinho-casa', 'sugestao-vinho', 'pudim-gemas', 'sobremesa-dia'],
-  },
-].map((tab) => ({ ...tab, items: tab.items.map(findItem) }))
-
-export const promos: Promo[] = [
-  {
-    id: 'cozido',
-    kicker: 'Sábado e domingo',
-    title: 'Fim de semana do Cozido',
-    text: 'Os fins de semana do Cozido à Portuguesa são anunciados no Instagram. Reserve a sua mesa.',
-    cta: 'Reservar',
-    href: '/#reservas',
-    visual: {
-      art: 'grill',
-      photo: photos.cozido,
-      alt: 'Cozido à portuguesa',
-    },
-    tone: 'ember',
-  },
-  {
-    id: 'charcutaria',
-    kicker: 'Para partilhar',
-    title: 'Charcutaria & Vinhos',
-    text: 'Presunto, cecina e a tábua da casa, com vinhos do Dão e da Bairrada.',
-    cta: 'Ver charcutaria',
-    href: '/menu/#charcutaria',
-    visual: {
-      art: 'grill',
-      photo: photos.presunto,
-      alt: 'Presunto fatiado',
-    },
-    tone: 'ink',
-  },
-]
-
-/** Gold band on the home page: the weekend Cozido. */
-export const takeaway = {
-  kicker: 'Fim de semana',
-  title: ['Fim de semana', 'do Cozido'],
-  text: 'Há clássicos que merecem voltar ao prato. Em fins de semana assinalados, sábado e domingo, o no Tacho serve Cozido à Portuguesa. As datas saem no Instagram: reserve com antecedência.',
-  features: ['Sábado e domingo', 'Carnes e enchidos', 'Reserva aconselhada'],
+/** "A nossa carta": two columns around a tall photo. */
+export const showcase: { left: MenuItem[]; right: MenuItem[]; photo: Photo; alt: string } = {
+  left: ['croquetes-fumeiro', 'tartaro-carapau', 'caldo-verde', 'presunto', 'cecina'].map(findItem),
+  right: ['rabo-boi', 'alcatra-novilho', 'bacalhau-tradicao', 'arroz-fumeiro', 'tacho-barro'].map(findItem),
+  photo: photos.saladaPreparo,
+  alt: 'Mãos a temperar uma salada na cozinha do no Tacho',
 }
 
-export const team: TeamMember[] = [
-  {
-    id: 'bruno',
-    name: 'Bruno',
-    role: 'Fundador',
-    bio: 'Abriu o no Tacho em 2018, na Rua da Moeda, para servir cozinha portuguesa de tacho como se faz em casa.',
-    visual: { art: 'grill', photo: photos.salaJanela, alt: 'A sala do no Tacho junto à janela' },
-    socials: [],
-  },
-  {
-    id: 'cozinha',
-    name: 'Cozinha',
-    role: 'Tacho & brasa',
-    bio: 'Antes de chegar à mesa, cada prato passa por várias mãos e por muitos pequenos gestos.',
-    visual: { art: 'grill', photo: photos.saladaPreparo, alt: 'Salada a ser temperada na cozinha' },
-    socials: [],
-  },
-  {
-    id: 'produto',
-    name: 'Produto',
-    role: 'Portugalidade',
-    bio: 'Um bom azeite, um vinagre de qualidade e o respeito pelo sabor original dos ingredientes.',
-    visual: { art: 'grill', photo: photos.azeite, alt: 'Garrafas de azeite e vinagre portugueses na mesa' },
-    socials: [],
-  },
-  {
-    id: 'sala',
-    name: 'Sala',
-    role: 'Serviço',
-    bio: 'O pão à mesa, um bom azeite e a conversa que se prolonga, na Baixa de Coimbra.',
-    visual: { art: 'grill', photo: photos.sala, alt: 'Sala do restaurante com mesas de madeira' },
-    socials: [],
-  },
+/** Words that scroll across the band under the menu. */
+export const marqueeWords = ['Chanfana', 'Cozido à Portuguesa', 'Bacalhau', 'Caldo Verde', 'Arroz de Tacho', 'Charcutaria', 'Vinhos do Dão', 'Bairrada']
+
+export const services: { icon: 'whatsapp' | 'pin' | 'clock' | 'calendar'; title: string; text: string }[] = [
+  { icon: 'whatsapp', title: 'Reservas fáceis', text: 'Peça a sua mesa por WhatsApp ou telefone; confirmamos de seguida.' },
+  { icon: 'pin', title: 'Baixa de Coimbra', text: 'Rua da Moeda, 20, no coração da Baixa de Coimbra.' },
+  { icon: 'clock', title: 'Almoço e jantar', text: 'De terça a sábado, ao almoço e ao jantar.' },
+  { icon: 'calendar', title: 'Fins de semana temáticos', text: 'Cozido à Portuguesa, Semana do Bacalhau e outras datas no Instagram.' },
+]
+
+/** Split band with the round photo (the reference's "delivery" block). */
+export const cozido = {
+  kicker: 'Sábado e domingo',
+  title: 'Fim de semana do Cozido',
+  text: 'Há clássicos que merecem voltar ao prato. Em fins de semana assinalados, o no Tacho serve Cozido à Portuguesa: carnes, enchidos, couve, cenoura e batata. As datas saem no Instagram, reserve com antecedência.',
+  photo: photos.cozido,
+}
+
+/** Photo gallery strip. */
+export const gallery: { photo: Photo; alt: string; label: string }[] = [
+  { photo: photos.tabua, alt: 'Tábua de charcutaria e queijos', label: 'Tábua de charcutaria' },
+  { photo: photos.polvo, alt: 'Prato com puré de abóbora e legumes assados', label: 'Da nossa cozinha' },
+  { photo: photos.novilho, alt: 'Alcatra de novilho fatiada', label: 'Alcatra de novilho' },
+  { photo: photos.arrozFlores, alt: 'Arroz com flores comestíveis', label: 'Arroz da estação' },
+  { photo: photos.bochecha, alt: 'Carne estufada sobre puré', label: 'Estufados' },
+  { photo: photos.croquetesSalada, alt: 'Croquetes de fumeiro e salada', label: 'Petiscos' },
+]
+
+/** Instagram strip above the footer. */
+export const instagramStrip: { photo: Photo; alt: string }[] = [
+  { photo: photos.cecinaVinho, alt: 'Cecina e vinho tinto' },
+  { photo: photos.caldoVerde, alt: 'Caldo verde' },
+  { photo: photos.tachoBarro, alt: 'Tacho de barro com enchidos' },
+  { photo: photos.peixeVinho, alt: 'Peixe com legumes e vinho branco' },
+  { photo: photos.azeite, alt: 'Azeite e vinagre portugueses' },
+  { photo: photos.sopa, alt: 'Sopa do dia' },
 ]
 
 // Editable news entries (ISO dates), from the Instagram posts.
@@ -204,16 +134,21 @@ export const news: NewsPost[] = [
     date: '2026-01-06',
     title: '8 anos de no Tacho',
     excerpt: 'Mais um ano de história: a 6 de janeiro celebrámos o nosso 8.º aniversário. Obrigado a quem se senta à nossa mesa.',
-    visual: { art: 'grill', photo: photos.salaCapa, alt: 'A sala do no Tacho' },
+    visual: { art: 'grill', photo: photos.salaJanela, alt: 'A sala do no Tacho junto à janela' },
   },
 ]
 
-/** Videos section on the home page. */
+/** Videos + the one published review (no invented testimonials). */
+export const review = {
+  quote: 'Começou no Tacho e acabou no estômago!',
+  author: '@prato.aprato',
+  detail: 'Camarão salteado, croquetes de fumeiro do Barroso, filetes de sardinha com arroz e alcatra de novilho Black Angus.',
+}
+
 export const videos = [
   {
     id: 'reel',
     title: 'Sabores do no Tacho',
-    text: 'Da sala aos pratos de tacho: um passeio pela nossa cozinha.',
     src: '/videos/no-tacho-reel.mp4',
     poster: '/videos/no-tacho-reel-poster.jpg',
     width: 720,
@@ -223,8 +158,7 @@ export const videos = [
   },
   {
     id: 'prato-aprato',
-    title: 'Dizem de nós',
-    text: '“Começou no Tacho e acabou no estômago!” A visita do @prato.aprato: camarão salteado, croquetes de fumeiro do Barroso, filetes de sardinha com arroz e alcatra de novilho Black Angus.',
+    title: 'A visita do @prato.aprato',
     src: '/videos/prato-aprato.mp4',
     poster: '/videos/prato-aprato-poster.jpg',
     width: 540,
