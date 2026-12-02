@@ -55,7 +55,7 @@ function Subscribe() {
   )
 }
 
-const HEADING = 'font-display text-lg font-semibold uppercase tracking-wider text-cream-50'
+const HEADING = 'font-display text-2xl font-medium text-cream-50'
 
 export function Footer() {
   const year = new Date().getFullYear()

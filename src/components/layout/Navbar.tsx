@@ -16,7 +16,7 @@ function NavItem({ href, label, current }: { href: string; label: string; curren
       <a
         href={href}
         aria-current={active ? 'page' : undefined}
-        className={`group relative py-2 text-xs font-bold uppercase tracking-[0.22em] transition-colors hover:text-gold-400 ${active ? 'text-gold-400' : 'text-cream-50/90'}`}
+        className={`group relative py-2 text-xs font-medium uppercase tracking-[0.22em] transition-colors hover:text-gold-400 ${active ? 'text-gold-400' : 'text-cream-50/90'}`}
       >
         {label}
         <span
@@ -135,7 +135,7 @@ export function Navbar({ current }: { current?: string }) {
                     href={link.href}
                     onClick={() => setOpen(false)}
                     aria-current={link.href === current ? 'page' : undefined}
-                    className={`block py-3 font-display text-xl uppercase tracking-wider hover:text-gold-400 ${
+                    className={`block py-3 font-display text-2xl hover:text-gold-400 ${
                       link.href === current ? 'text-gold-400' : 'text-cream-50'
                     }`}
                   >

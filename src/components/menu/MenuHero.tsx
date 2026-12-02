@@ -14,10 +14,10 @@ export function MenuHero() {
       <div className="absolute inset-x-0 bottom-0 -z-10 h-32 bg-gradient-to-t from-ink-950 to-transparent" aria-hidden="true" />
       <RevealGroup className="container-site mx-auto max-w-2xl">
         <Reveal>
-          <p className="font-script text-4xl text-gold-400 md:text-5xl">O nosso</p>
+          <p className="eyebrow">O nosso</p>
         </Reveal>
         <Reveal>
-          <h1 className="font-display text-hero font-semibold uppercase">Menu</h1>
+          <h1 className="font-display text-hero font-semibold">Menu</h1>
         </Reveal>
         <Reveal>
           <p className="mt-4 text-lg text-cream-100/85">
@@ -25,7 +25,7 @@ export function MenuHero() {
           </p>
         </Reveal>
         <Reveal>
-          <p className="mt-2 font-script text-2xl text-gold-300">{restaurant.slogan}</p>
+          <p className="mt-3 font-display text-3xl italic text-gold-300">{restaurant.slogan}</p>
         </Reveal>
       </RevealGroup>
     </header>

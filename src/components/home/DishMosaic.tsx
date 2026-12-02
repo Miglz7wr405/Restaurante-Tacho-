@@ -16,10 +16,10 @@ function PhotoTile({ photo, alt, className = '' }: { photo: Photo; alt: string; 
 function TextTile({ item }: { item: MenuItem }) {
   return (
     <div className="flex h-full flex-col justify-center bg-ink-900 p-4 text-center sm:p-6 xl:p-8">
-      <h3 className="font-display text-base font-semibold uppercase tracking-wide text-cream-50 sm:text-xl xl:text-2xl">{item.name}</h3>
+      <h3 className="font-display text-lg font-semibold text-cream-50 sm:text-2xl xl:text-3xl">{item.name}</h3>
       <span className="mx-auto my-3 h-px w-10 bg-gold-500" aria-hidden="true" />
       {item.description && <p className="line-clamp-4 text-xs leading-relaxed text-cream-100/70 sm:text-sm">{item.description}</p>}
-      {item.price !== undefined && <p className="mt-3 font-display text-lg text-gold-400">{formatPrice(item.price)}</p>}
+      {item.price !== undefined && <p className="mt-3 font-display text-xl text-gold-400">{formatPrice(item.price)}</p>}
     </div>
   )
 }
@@ -38,8 +38,8 @@ export function DishMosaic() {
           />
           <div className="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/30 to-transparent" aria-hidden="true" />
           <div className="absolute inset-x-0 bottom-0 p-7 md:p-9">
-            <p className="font-script text-3xl text-gold-400">Sugestão da casa</p>
-            <h3 className="font-display text-3xl font-semibold uppercase text-cream-50">{feature.item.name}</h3>
+            <p className="eyebrow">Sugestão da casa</p>
+            <h3 className="font-display text-4xl font-semibold text-cream-50">{feature.item.name}</h3>
             <p className="mt-2 max-w-md text-sm leading-relaxed text-cream-100/80">{feature.item.description}</p>
           </div>
         </Reveal>

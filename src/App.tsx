@@ -1,9 +1,8 @@
 import { AppShell } from './components/layout/AppShell'
-import { About } from './components/home/About'
 import { CozidoBand } from './components/home/CozidoBand'
 import { DishMosaic } from './components/home/DishMosaic'
 import { Gallery } from './components/home/Gallery'
-import { HeroSlider } from './components/home/HeroSlider'
+import { HeroVideo } from './components/home/HeroVideo'
 import { InstagramStrip } from './components/home/InstagramStrip'
 import { Marquee } from './components/home/Marquee'
 import { MenuShowcase } from './components/home/MenuShowcase'
@@ -15,8 +14,7 @@ import { VideosReview } from './components/home/VideosReview'
 export default function App() {
   return (
     <AppShell>
-      <HeroSlider />
-      <About />
+      <HeroVideo />
       <DishMosaic />
       <MenuShowcase />
       <Marquee />

@@ -13,8 +13,8 @@ export function CozidoBand() {
       <img src="/images/brand/logo-512.png" alt="" width={512} height={512} className="pointer-events-none absolute -left-24 -top-24 w-80 rounded-full opacity-[0.04] grayscale" aria-hidden="true" />
       <div className="container-site grid items-center gap-12 lg:grid-cols-2">
         <m.div variants={fadeLeft} initial="hidden" whileInView="show" viewport={viewportOnce}>
-          <p className="font-script text-4xl text-gold-400 md:text-5xl">{cozido.kicker}</p>
-          <h2 id="cozido-title" className="mt-1 font-display text-section font-semibold uppercase text-cream-50">
+          <p className="eyebrow">{cozido.kicker}</p>
+          <h2 id="cozido-title" className="mt-1 font-display text-section font-semibold text-cream-50">
             {cozido.title}
           </h2>
           <p className="mt-5 max-w-xl leading-relaxed text-cream-100/75">{cozido.text}</p>
@@ -35,8 +35,8 @@ export function CozidoBand() {
           </div>
           <div className="absolute -right-2 top-[8%] grid h-24 w-24 place-items-center rounded-full bg-gold-500 text-center text-ink-950 shadow-card-hover">
             <span>
-              <span className="block font-display text-2xl font-semibold leading-none">Sáb</span>
-              <span className="block text-[0.65rem] font-bold uppercase tracking-[0.2em]">& Dom</span>
+              <span className="block font-display text-3xl font-semibold leading-none">Sáb</span>
+              <span className="block text-[0.65rem] font-medium uppercase tracking-[0.2em]">& Dom</span>
             </span>
           </div>
         </m.div>

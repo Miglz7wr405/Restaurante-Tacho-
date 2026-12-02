@@ -58,8 +58,8 @@ export function Reservation() {
     <section id="reservas" aria-labelledby="reservas-title" className="section-pad bg-ink-950">
       <div className="container-site grid items-stretch gap-1 lg:grid-cols-2">
         <m.div variants={fadeLeft} initial="hidden" whileInView="show" viewport={viewportOnce} className="frame p-8 md:p-12">
-          <p className="font-script text-4xl text-gold-400 md:text-5xl">Bem-vindo</p>
-          <h2 id="reservas-title" className="mt-1 font-display text-section font-semibold uppercase text-cream-50">
+          <p className="eyebrow">Bem-vindo</p>
+          <h2 id="reservas-title" className="mt-1 font-display text-section font-semibold text-cream-50">
             Reserve a sua mesa
           </h2>
           <p className="mt-3 text-cream-100/70">Preencha os dados e confirmamos a reserva por WhatsApp. Para grupos grandes, ligue-nos.</p>
@@ -67,7 +67,7 @@ export function Reservation() {
           <form noValidate onSubmit={onSubmit} className="mt-8 grid gap-5 sm:grid-cols-2" aria-describedby="reservas-nota">
             {FIELDS.map((f) => (
               <div key={f.key} className={f.key === 'name' ? 'sm:col-span-2' : undefined}>
-                <label htmlFor={`res-${f.key}`} className="mb-2 block text-[0.7rem] font-bold uppercase tracking-[0.2em] text-cream-100/70">
+                <label htmlFor={`res-${f.key}`} className="mb-2 block text-[0.7rem] font-medium uppercase tracking-[0.2em] text-cream-100/70">
                   {f.label}
                 </label>
                 <input
@@ -92,7 +92,7 @@ export function Reservation() {
               </div>
             ))}
             <div>
-              <label htmlFor="res-guests" className="mb-2 block text-[0.7rem] font-bold uppercase tracking-[0.2em] text-cream-100/70">
+              <label htmlFor="res-guests" className="mb-2 block text-[0.7rem] font-medium uppercase tracking-[0.2em] text-cream-100/70">
                 Nº de pessoas
               </label>
               <select
@@ -146,7 +146,7 @@ export function Reservation() {
           <Visual visual={{ art: 'grill', photo: photos.salaJanela, alt: 'A sala do no Tacho' }} sizes="(min-width: 1024px) 40rem, 100vw" className="absolute inset-0 -z-10 h-full w-full object-cover" />
           <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink-950 via-ink-950/40 to-transparent" aria-hidden="true" />
           <div className="absolute inset-x-6 bottom-6 frame bg-ink-950/85 p-6 backdrop-blur-sm md:inset-x-10 md:bottom-10">
-            <p className="font-script text-3xl text-gold-400">Visite-nos</p>
+            <p className="eyebrow">Visite-nos</p>
             <ul className="mt-3 space-y-2.5 text-sm text-cream-100/85">
               <li className="flex items-center gap-3">
                 <Icon name="pin" className="h-4 w-4 text-gold-400" />

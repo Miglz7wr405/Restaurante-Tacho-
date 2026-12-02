@@ -33,7 +33,7 @@ function VideoCard({ video }: { video: VideoEntry }) {
           <video src={video.src} poster={video.poster} width={video.width} height={video.height} controls playsInline preload="none" aria-label={video.title} className="h-full w-full object-cover" />
         )}
       </div>
-      <figcaption className="px-2 pb-1 pt-3 text-center text-xs font-bold uppercase tracking-[0.2em] text-cream-100/60">
+      <figcaption className="px-2 pb-1 pt-3 text-center text-xs font-medium uppercase tracking-[0.2em] text-cream-100/60">
         {video.credit ?? video.title}
       </figcaption>
     </figure>
@@ -55,13 +55,13 @@ export function VideosReview() {
               “
             </span>
             <blockquote>
-              <p className="-mt-6 font-display text-3xl italic leading-snug text-cream-50 md:text-4xl">{review.quote}</p>
+              <p className="-mt-6 font-display text-4xl italic leading-snug text-cream-50 md:text-4xl">{review.quote}</p>
               <p className="mx-auto mt-5 max-w-sm text-sm leading-relaxed text-cream-100/65">{review.detail}</p>
               <footer className="mt-6">
                 <span className="mx-auto mb-4 block h-px w-12 bg-gold-500" aria-hidden="true" />
                 <cite className="not-italic">
-                  <span className="block font-script text-3xl text-gold-400">{review.author}</span>
-                  <span className="text-[0.7rem] font-bold uppercase tracking-[0.25em] text-cream-100/50">Crítica gastronómica no Instagram</span>
+                  <span className="block font-display text-3xl italic text-gold-400">{review.author}</span>
+                  <span className="text-[0.7rem] font-medium uppercase tracking-[0.25em] text-cream-100/50">Crítica gastronómica no Instagram</span>
                 </cite>
               </footer>
             </blockquote>

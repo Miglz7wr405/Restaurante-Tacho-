@@ -11,7 +11,7 @@ const VARIANTS: Record<Variant, string> = {
 }
 
 const BASE =
-  'inline-flex items-center justify-center gap-2 whitespace-nowrap px-7 py-3.5 font-sans text-xs font-bold uppercase tracking-[0.22em]'
+  'inline-flex items-center justify-center gap-2 whitespace-nowrap px-8 py-4 font-sans text-[0.72rem] font-medium uppercase tracking-[0.28em]'
 
 interface Common {
   variant?: Variant

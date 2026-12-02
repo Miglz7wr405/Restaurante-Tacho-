@@ -23,7 +23,7 @@ export function InstagramStrip() {
         href={restaurant.instagram}
         target="_blank"
         rel="noopener noreferrer"
-        className="absolute left-1/2 top-1/2 inline-flex -translate-x-1/2 -translate-y-1/2 items-center gap-2 bg-ink-950 px-6 py-4 text-xs font-bold uppercase tracking-[0.25em] text-cream-50 shadow-card-hover transition-colors hover:bg-gold-500 hover:text-ink-950"
+        className="absolute left-1/2 top-1/2 inline-flex -translate-x-1/2 -translate-y-1/2 items-center gap-2 bg-ink-950 px-6 py-4 text-xs font-medium uppercase tracking-[0.25em] text-cream-50 shadow-card-hover transition-colors hover:bg-gold-500 hover:text-ink-950"
       >
         <Icon name="instagram" className="h-4 w-4" /> @no_tacho
       </a>

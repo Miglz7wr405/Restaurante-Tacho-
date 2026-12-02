@@ -65,7 +65,7 @@ export const socials: SocialLink[] = [
 // Absolute so they work from both pages; on "/" they stay same-document scrolls.
 export const navLinks = [
   { label: 'Início', href: '/#inicio' },
-  { label: 'A Casa', href: '/#casa' },
+  { label: 'Destaques', href: '/#destaques' },
   { label: 'Menu', href: '/menu/' },
   { label: 'Vídeos', href: '/#videos' },
   { label: 'Novidades', href: '/#novidades' },

@@ -68,7 +68,7 @@ export function MenuToolbar({ view, onViewChange, query, onQueryChange, onPrint,
                 type="button"
                 aria-pressed={view === v.id}
                 onClick={() => onViewChange(v.id)}
-                className={`inline-flex items-center gap-2 rounded-full px-3 py-2 font-display sm:px-4 text-sm font-semibold uppercase tracking-wider transition-colors ${
+                className={`inline-flex items-center gap-2 rounded-full px-3 py-2 font-display sm:px-4 text-sm font-semibold transition-colors ${
                   view === v.id ? 'bg-gold-400 text-ink-950' : 'text-cream-50/80 hover:text-gold-300'
                 }`}
               >
@@ -94,7 +94,7 @@ export function MenuToolbar({ view, onViewChange, query, onQueryChange, onPrint,
             type="button"
             onClick={onPrint}
             aria-label="Imprimir ou guardar o menu em PDF"
-            className="ml-auto inline-flex items-center gap-2 rounded-full border border-gold-400/60 p-2.5 font-display text-sm uppercase tracking-wider text-gold-300 transition-colors hover:bg-gold-400 hover:text-ink-950 sm:ml-0 sm:px-4 sm:py-2"
+            className="ml-auto inline-flex items-center gap-2 rounded-full border border-gold-400/60 p-2.5 font-display text-sm text-gold-300 transition-colors hover:bg-gold-400 hover:text-ink-950 sm:ml-0 sm:px-4 sm:py-2"
           >
             <Icon name="print" className="h-4 w-4" />
             <span className="hidden sm:inline" aria-hidden="true">

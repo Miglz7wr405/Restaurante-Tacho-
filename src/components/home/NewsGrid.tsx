@@ -22,15 +22,15 @@ export function NewsGrid() {
                     <Visual visual={post.visual} sizes="(min-width: 768px) 30vw, 90vw" className="h-full w-full object-cover transition-transform duration-700 ease-smooth group-hover:scale-110" />
                     <time dateTime={post.date} className="absolute left-4 top-4 grid h-16 w-16 place-items-center bg-gold-500 text-center leading-none text-ink-950">
                       <span>
-                        <span className="block font-display text-2xl font-semibold">{day(post.date)}</span>
-                        <span className="block text-[0.65rem] font-bold uppercase tracking-widest">{month(post.date)}</span>
+                        <span className="block font-display text-3xl font-semibold">{day(post.date)}</span>
+                        <span className="block text-[0.65rem] font-medium uppercase tracking-widest">{month(post.date)}</span>
                       </span>
                     </time>
                   </div>
                   <div className="frame border-t-0 p-6">
-                    <h3 className="font-display text-xl font-semibold uppercase tracking-wide text-cream-50 transition-colors group-hover:text-gold-400">{post.title}</h3>
+                    <h3 className="font-display text-2xl font-semibold text-cream-50 transition-colors group-hover:text-gold-400">{post.title}</h3>
                     <p className="mt-2 text-sm leading-relaxed text-cream-100/65">{post.excerpt}</p>
-                    <span className="mt-4 inline-flex items-center gap-2 text-[0.7rem] font-bold uppercase tracking-[0.2em] text-gold-400">
+                    <span className="mt-4 inline-flex items-center gap-2 text-[0.7rem] font-medium uppercase tracking-[0.2em] text-gold-400">
                       Ver no Instagram <Icon name="arrow" className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
                     </span>
                   </div>

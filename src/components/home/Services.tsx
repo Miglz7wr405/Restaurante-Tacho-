@@ -11,7 +11,7 @@ export function Services() {
             <span className="mx-auto grid h-16 w-16 place-items-center text-gold-400 transition-transform duration-300 group-hover:-translate-y-1">
               <Icon name={s.icon} className="h-9 w-9" />
             </span>
-            <h3 className="mt-3 font-display text-lg font-semibold uppercase tracking-wide text-cream-50">{s.title}</h3>
+            <h3 className="mt-3 font-display text-xl font-semibold text-cream-50">{s.title}</h3>
             <p className="mx-auto mt-2 max-w-[16rem] text-sm leading-relaxed text-cream-100/65">{s.text}</p>
           </Reveal>
         ))}

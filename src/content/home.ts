@@ -2,60 +2,16 @@ import { findItem } from './menu'
 import { photos } from './photos'
 import type { MenuItem, NewsPost, Photo } from './types'
 
-/** Full-screen hero slides (wide photos behind a dark overlay). */
-export const heroSlides: { id: string; kicker: string; title: [string, string]; text: string; photo: Photo; alt: string }[] = [
-  {
-    id: 'tradicao',
-    kicker: 'Cozinha portuguesa desde 2018',
-    title: ['Sabores de tradição', 'no Tacho'],
-    text: 'Na Rua da Moeda, na Baixa de Coimbra: chanfana, cozido, bacalhau e arrozes de tacho, feitos sem pressa.',
-    photo: photos.salaCapa,
-    alt: 'A sala do no Tacho com mesas de madeira',
+/** Hero over the promo video (made from the photos of the restaurant's own videos). */
+export const hero = {
+  eyebrow: 'Cozinha portuguesa · Coimbra · desde 2018',
+  title: ['Sabores de tradição', 'no Tacho'] as [string, string],
+  text: 'Chanfana, cozido, bacalhau e arrozes de tacho, feitos sem pressa, na Rua da Moeda, na Baixa de Coimbra.',
+  video: {
+    desktop: { src: '/videos/hero-desktop.mp4', poster: '/videos/hero-desktop-poster.jpg' },
+    mobile: { src: '/videos/hero-mobile.mp4', poster: '/videos/hero-mobile-poster.jpg' },
   },
-  {
-    id: 'brasa',
-    kicker: 'Tacho & brasa',
-    title: ['O fogo transforma', 'o produto faz a diferença'],
-    text: 'Alcatra de novilho Black Angus, lombinho de porco Duroc e carnes na brasa, no ponto.',
-    photo: photos.brasaCapa,
-    alt: 'Carne a grelhar sobre brasas',
-  },
-  {
-    id: 'chanfana',
-    kicker: 'A identidade de Coimbra',
-    title: ['Chanfana', 'no tacho de barro'],
-    text: 'Cabra assada lentamente em vinho tinto. O prato que já tem uma legião de seguidores.',
-    photo: photos.chanfanaCapa,
-    alt: 'Chanfana servida à mesa',
-  },
-  {
-    id: 'charcutaria',
-    kicker: 'Portuguesa e ibérica',
-    title: ['Charcutaria', '& vinhos portugueses'],
-    text: 'Presunto, cecina, enchidos e queijos, com vinhos do Dão e da Bairrada, ao centro da mesa.',
-    photo: photos.tabuaCapa,
-    alt: 'Tábua de charcutaria com presunto, queijos e vinho',
-  },
-]
-
-/** "About" block next to the photo collage. */
-export const pillars: { icon: 'pot' | 'leaf' | 'book'; title: string; text: string }[] = [
-  {
-    icon: 'pot',
-    title: 'Cozinha de tacho',
-    text: 'Receitas portuguesas de forno lento e de barro, como se fazem em casa: chanfana, cozido, arrozes.',
-  },
-  {
-    icon: 'leaf',
-    title: 'Produto português',
-    text: 'Um bom azeite, um vinagre de qualidade e o respeito pelo sabor original dos ingredientes.',
-  },
-  {
-    icon: 'book',
-    title: 'Carta com memória',
-    text: 'Pratos que trazem consigo a memória da cozinha portuguesa, com novidades a cada estação.',
-  },
-]
+}
 
 /** Mosaic: one large dish with a caption, then a checkerboard of text tiles and photos. */
 export const mosaic = {

@@ -21,8 +21,8 @@ export function Logo({ className = '' }: { className?: string }) {
     <span className={`inline-flex items-center gap-2.5 ${className}`}>
       <LogoMark className="h-11 w-11 rounded-full shadow-[0_0_0_2px_theme(colors.gold.500/0.6)]" />
       <span className="flex flex-col leading-none">
-        <span className="font-script text-3xl text-cream-50 print:text-ink-950">{restaurant.name}</span>
-        <span className="mt-0.5 font-display text-[0.6rem] uppercase tracking-[0.35em] text-gold-400">
+        <span className="font-display text-[1.7rem] font-semibold italic leading-none text-cream-50 print:text-ink-950">{restaurant.name}</span>
+        <span className="mt-0.5 font-display text-[0.6rem] tracking-[0.35em] text-gold-400">
           {restaurant.tagline}
         </span>
       </span>

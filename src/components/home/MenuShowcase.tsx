@@ -18,9 +18,9 @@ function Row({ item }: { item: MenuItem }) {
       </span>
       <span className="min-w-0 flex-1">
         <span className="flex items-baseline gap-3">
-          <span className="font-display text-base font-semibold uppercase tracking-wide text-cream-50 md:text-lg">{item.name}</span>
+          <span className="font-display text-lg font-semibold text-cream-50 md:text-xl">{item.name}</span>
           <span className="mb-1 flex-1 border-b border-dotted border-cream-50/25" aria-hidden="true" />
-          <span className="shrink-0 font-display text-base text-gold-400 md:text-lg">{formatItemPrice(item.price)}</span>
+          <span className="shrink-0 font-display text-lg text-gold-400 md:text-xl">{formatItemPrice(item.price)}</span>
         </span>
         {item.description && <span className="mt-1 line-clamp-2 block text-sm text-cream-100/60">{item.description}</span>}
       </span>

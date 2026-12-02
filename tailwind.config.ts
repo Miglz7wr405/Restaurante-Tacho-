@@ -58,13 +58,13 @@ export default {
         },
       },
       fontFamily: {
-        display: ['"Playfair Display"', 'Georgia', 'serif'],
-        script: ['Allura', 'cursive'],
-        sans: ['Manrope', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+        display: ['"Cormorant Garamond"', '"Cormorant"', 'Georgia', 'serif'],
+        script: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+        sans: ['Jost', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
       },
       fontSize: {
-        hero: ['clamp(2.6rem, 6.2vw, 5.5rem)', { lineHeight: '1.02', letterSpacing: '0.01em' }],
-        section: ['clamp(1.9rem, 3.6vw, 3rem)', { lineHeight: '1.12', letterSpacing: '0.02em' }],
+        hero: ['clamp(3rem, 8.5vw, 7rem)', { lineHeight: '0.98', letterSpacing: '-0.01em' }],
+        section: ['clamp(2.3rem, 4.6vw, 3.75rem)', { lineHeight: '1.05', letterSpacing: '-0.005em' }],
       },
       spacing: {
         section: 'clamp(4.5rem, 9vw, 8rem)',
@@ -101,6 +101,10 @@ export default {
         marquee: {
           to: { transform: 'translateX(-50%)' },
         },
+        scrollcue: {
+          '0%': { transform: 'translateY(-100%)' },
+          '100%': { transform: 'translateY(200%)' },
+        },
         progress: {
           from: { transform: 'scaleX(0)' },
           to: { transform: 'scaleX(1)' },
@@ -112,6 +116,7 @@ export default {
         'spin-slow': 'spin-slow 40s linear infinite',
         kenburns: 'kenburns 9s ease-out forwards',
         marquee: 'marquee 40s linear infinite',
+        scrollcue: 'scrollcue 2s ease-in-out infinite',
         // Must match SLIDE_MS in Hero.tsx.
         'slide-progress': 'progress 7s linear forwards',
       },

@@ -61,7 +61,7 @@ export default function MenuPage() {
 
       {sections.length === 0 ? (
         <div className="bg-ink-950 py-24 text-center">
-          <p className="font-display text-2xl uppercase text-cream-50">Nada encontrado para “{query}”</p>
+          <p className="font-display text-3xl text-cream-50">Nada encontrado para “{query}”</p>
           <button type="button" onClick={() => setQuery('')} className="mt-4 text-gold-400 underline underline-offset-4">
             Limpar pesquisa
           </button>
@@ -74,7 +74,7 @@ export default function MenuPage() {
 
       <section aria-label="Bebidas e reservas" className="bg-ink-900 py-14 text-center text-cream-50 print:hidden">
         <div className="container-site mx-auto max-w-2xl">
-          <p className="font-script text-3xl text-gold-400">Vinhos</p>
+          <p className="eyebrow">Vinhos</p>
           <p className="mt-2 text-cream-100/85">{barNote}</p>
           <p className="mt-2 text-sm text-cream-100/60">{priceNote}</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
